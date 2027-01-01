@@ -26,7 +26,8 @@
         "pl": "czarny pieprz"
       }
     ],
-    "image": "images/recipes/spaghetti_alla_carbonara.jpg"
+    "image": "images/recipes/spaghetti_alla_carbonara.jpg",
+    "region": "lazio"
   },
   {
     "id": 2,
@@ -40,7 +41,7 @@
       },
       {
         "it": "ragù di carne",
-        "pl": "sos ragù (mięsny)"
+        "pl": "ragù mięsne"
       },
       {
         "it": "pomodori",
@@ -59,7 +60,8 @@
         "pl": "parmezan"
       }
     ],
-    "image": "images/recipes/lasagne_al_forno.jpg"
+    "image": "images/recipes/lasagne_al_forno.jpg",
+    "region": "emilia-romagna"
   },
   {
     "id": 3,
@@ -88,7 +90,8 @@
         "pl": "czosnek"
       }
     ],
-    "image": "images/recipes/fettuccine_alfredo.jpg"
+    "image": "images/recipes/fettuccine_alfredo.jpg",
+    "region": "lazio"
   },
   {
     "id": 4,
@@ -125,7 +128,8 @@
         "pl": "czerwone wino"
       }
     ],
-    "image": "images/recipes/tagliatelle_ragu.jpg"
+    "image": "images/recipes/tagliatelle_ragu.jpg",
+    "region": "emilia-romagna"
   },
   {
     "id": 5,
@@ -143,7 +147,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "pecorino romano",
@@ -154,7 +158,8 @@
         "pl": "papryczka chili"
       }
     ],
-    "image": "images/recipes/bucatini_amatriciana.jpg"
+    "image": "images/recipes/bucatini_amatriciana.jpg",
+    "region": "lazio"
   },
   {
     "id": 6,
@@ -183,7 +188,8 @@
         "pl": "natka pietruszki"
       }
     ],
-    "image": "images/recipes/penne_arrabbiata.jpg"
+    "image": "images/recipes/penne_arrabbiata.jpg",
+    "region": "lazio"
   },
   {
     "id": 7,
@@ -212,7 +218,8 @@
         "pl": "natka pietruszki"
       }
     ],
-    "image": "images/recipes/spaghetti_aglio_olio_peperoncino.jpg"
+    "image": "images/recipes/spaghetti_aglio_olio_peperoncino.jpg",
+    "region": "campania"
   },
   {
     "id": 8,
@@ -237,7 +244,8 @@
         "pl": "czarny pieprz"
       }
     ],
-    "image": "images/recipes/pasta_alla_gricia.jpg"
+    "image": "images/recipes/pasta_alla_gricia.jpg",
+    "region": "lazio"
   },
   {
     "id": 9,
@@ -255,7 +263,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "ricotta salata",
@@ -266,7 +274,8 @@
         "pl": "bazylia"
       }
     ],
-    "image": "images/recipes/pasta_alla_norma.jpg"
+    "image": "images/recipes/pasta_alla_norma.jpg",
+    "region": "sicily"
   },
   {
     "id": 10,
@@ -303,7 +312,8 @@
         "pl": "oliwa z oliwek"
       }
     ],
-    "image": "images/recipes/pasta_pesto_genovese.jpg"
+    "image": "images/recipes/pasta_pesto_genovese.jpg",
+    "region": "liguria"
   },
   {
     "id": 11,
@@ -332,7 +342,8 @@
         "pl": "oliwa z oliwek"
       }
     ],
-    "image": "images/recipes/pasta_al_pomodoro.jpg"
+    "image": "images/recipes/pasta_al_pomodoro.jpg",
+    "region": "campania"
   },
   {
     "id": 12,
@@ -365,7 +376,8 @@
         "pl": "pieprz"
       }
     ],
-    "image": "images/recipes/pasta_al_limone.jpg"
+    "image": "images/recipes/pasta_al_limone.jpg",
+    "region": "campania"
   },
   {
     "id": 13,
@@ -402,7 +414,8 @@
         "pl": "szafran"
       }
     ],
-    "image": "images/recipes/pasta_con_le_sarde.jpg"
+    "image": "images/recipes/pasta_con_le_sarde.jpg",
+    "region": "sicily"
   },
   {
     "id": 14,
@@ -424,7 +437,7 @@
       },
       {
         "it": "acciughe",
-        "pl": "anchovies"
+        "pl": "anchois"
       },
       {
         "it": "olive nere",
@@ -439,7 +452,8 @@
         "pl": "papryczka chili"
       }
     ],
-    "image": "images/recipes/pasta_puttanesca.jpg"
+    "image": "images/recipes/pasta_puttanesca.jpg",
+    "region": "campania"
   },
   {
     "id": 15,
@@ -476,7 +490,8 @@
         "pl": "bazylia"
       }
     ],
-    "image": "images/recipes/spaghetti_alla_nerano.jpg"
+    "image": "images/recipes/spaghetti_alla_nerano.jpg",
+    "region": "campania"
   },
   {
     "id": 16,
@@ -507,9 +522,18 @@
       {
         "it": "parmigiano",
         "pl": "parmezan"
+      },
+      {
+        "it": "cipolla",
+        "pl": "cebula"
+      },
+      {
+        "it": "vino bianco",
+        "pl": "białe wino"
       }
     ],
-    "image": "images/recipes/pasta_alla_boscaiola.jpg"
+    "image": "images/recipes/pasta_alla_boscaiola.jpg",
+    "region": "tuscany"
   },
   {
     "id": 17,
@@ -531,7 +555,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "pancetta",
@@ -546,7 +570,8 @@
         "pl": "rozmaryn"
       }
     ],
-    "image": "images/recipes/pasta_e_fagioli.jpg"
+    "image": "images/recipes/pasta_e_fagioli.jpg",
+    "region": "veneto"
   },
   {
     "id": 18,
@@ -579,7 +604,8 @@
         "pl": "beszamel"
       }
     ],
-    "image": "images/recipes/pasta_al_forno.jpg"
+    "image": "images/recipes/pasta_al_forno.jpg",
+    "region": null
   },
   {
     "id": 19,
@@ -608,7 +634,8 @@
         "pl": "gałka muszkatołowa"
       }
     ],
-    "image": "images/recipes/tortellini_in_brodo.jpg"
+    "image": "images/recipes/tortellini_in_brodo.jpg",
+    "region": "emilia-romagna"
   },
   {
     "id": 20,
@@ -637,7 +664,8 @@
         "pl": "szałwia"
       }
     ],
-    "image": "images/recipes/ravioli_ricotta_e_spinaci.jpg"
+    "image": "images/recipes/ravioli_ricotta_e_spinaci.jpg",
+    "region": "emilia-romagna"
   },
   {
     "id": 21,
@@ -670,7 +698,8 @@
         "pl": "beszamel"
       }
     ],
-    "image": "images/recipes/cannelloni_ricotta_e_spinaci.jpg"
+    "image": "images/recipes/cannelloni_ricotta_e_spinaci.jpg",
+    "region": null
   },
   {
     "id": 22,
@@ -695,7 +724,8 @@
         "pl": "parmezan"
       }
     ],
-    "image": "images/recipes/gnocchi_di_patate_al_pomodoro.jpg"
+    "image": "images/recipes/gnocchi_di_patate_al_pomodoro.jpg",
+    "region": null
   },
   {
     "id": 23,
@@ -725,10 +755,11 @@
       },
       {
         "it": "acciughe",
-        "pl": "anchovies"
+        "pl": "anchois"
       }
     ],
-    "image": "images/recipes/orecchiette_con_cime_di_rapa.jpg"
+    "image": "images/recipes/orecchiette_con_cime_di_rapa.jpg",
+    "region": "apulia"
   },
   {
     "id": 24,
@@ -746,7 +777,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "vino rosso",
@@ -757,7 +788,8 @@
         "pl": "rozmaryn"
       }
     ],
-    "image": "images/recipes/pappardelle_al_ragu_di_cinghiale.jpg"
+    "image": "images/recipes/pappardelle_al_ragu_di_cinghiale.jpg",
+    "region": "tuscany"
   },
   {
     "id": 25,
@@ -790,7 +822,8 @@
         "pl": "parmezan"
       }
     ],
-    "image": "images/recipes/tagliatelle_ai_funghi_porcini.jpg"
+    "image": "images/recipes/tagliatelle_ai_funghi_porcini.jpg",
+    "region": "emilia-romagna"
   },
   {
     "id": 26,
@@ -827,7 +860,8 @@
         "pl": "papryczka chili"
       }
     ],
-    "image": "images/recipes/linguine_alle_vongole.jpg"
+    "image": "images/recipes/linguine_alle_vongole.jpg",
+    "region": "campania"
   },
   {
     "id": 27,
@@ -849,7 +883,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "prezzemolo",
@@ -860,7 +894,8 @@
         "pl": "białe wino"
       }
     ],
-    "image": "images/recipes/spaghetti_ai_frutti_di_mare.jpg"
+    "image": "images/recipes/spaghetti_ai_frutti_di_mare.jpg",
+    "region": "campania"
   },
   {
     "id": 28,
@@ -878,7 +913,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "cipolla",
@@ -893,7 +928,8 @@
         "pl": "papryczka chili"
       }
     ],
-    "image": "images/recipes/pasta_al_sugo_di_salsiccia.jpg"
+    "image": "images/recipes/pasta_al_sugo_di_salsiccia.jpg",
+    "region": null
   },
   {
     "id": 29,
@@ -915,7 +951,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "uova",
@@ -926,7 +962,8 @@
         "pl": "ser pecorino"
       }
     ],
-    "image": "images/recipes/pasta_alla_zozzona.jpg"
+    "image": "images/recipes/pasta_alla_zozzona.jpg",
+    "region": "lazio"
   },
   {
     "id": 30,
@@ -948,7 +985,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "pecorino",
@@ -959,7 +996,8 @@
         "pl": "natka pietruszki"
       }
     ],
-    "image": "images/recipes/pasta_alla_carrettiera.jpg"
+    "image": "images/recipes/pasta_alla_carrettiera.jpg",
+    "region": "sicily"
   },
   {
     "id": 31,
@@ -977,7 +1015,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "aglio",
@@ -992,7 +1030,8 @@
         "pl": "szafran"
       }
     ],
-    "image": "images/recipes/fregola_con_arselle.jpg"
+    "image": "images/recipes/fregola_con_arselle.jpg",
+    "region": "sardinia"
   },
   {
     "id": 32,
@@ -1029,7 +1068,8 @@
         "pl": "oliwa z oliwek"
       }
     ],
-    "image": "images/recipes/trofie_al_pesto.jpg"
+    "image": "images/recipes/trofie_al_pesto.jpg",
+    "region": "liguria"
   },
   {
     "id": 33,
@@ -1058,7 +1098,8 @@
         "pl": "parmezan"
       }
     ],
-    "image": "images/recipes/agnolotti_al_plin.jpg"
+    "image": "images/recipes/agnolotti_al_plin.jpg",
+    "region": "piedmont"
   },
   {
     "id": 34,
@@ -1067,8 +1108,8 @@
     "category": "pasta",
     "ingredients": [
       {
-        "it": "maccheroni",
-        "pl": "makaron"
+        "it": "maccheroni alla chitarra",
+        "pl": "makaron alla chitarra (długi, o kwadratowym przekroju)"
       },
       {
         "it": "sugo di pomodoro",
@@ -1083,7 +1124,8 @@
         "pl": "ser pecorino"
       }
     ],
-    "image": "images/recipes/maccheroni_alla_chitarra.jpg"
+    "image": "images/recipes/maccheroni_alla_chitarra.jpg",
+    "region": "abruzzo"
   },
   {
     "id": 35,
@@ -1101,14 +1143,15 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "ricotta salata",
         "pl": "ricotta salata"
       }
     ],
-    "image": "images/recipes/cavatelli_con_ragu.jpg"
+    "image": "images/recipes/cavatelli_con_ragu.jpg",
+    "region": "molise"
   },
   {
     "id": 36,
@@ -1145,7 +1188,8 @@
         "pl": "bulion"
       }
     ],
-    "image": "images/recipes/risotto_alla_milanese.jpg"
+    "image": "images/recipes/risotto_alla_milanese.jpg",
+    "region": "lombardy"
   },
   {
     "id": 37,
@@ -1182,12 +1226,13 @@
         "pl": "bulion"
       }
     ],
-    "image": "images/recipes/risotto_funghi.jpg"
+    "image": "images/recipes/risotto_funghi.jpg",
+    "region": "piedmont"
   },
   {
     "id": 38,
     "italian_name": "Risotto al nero di seppia",
-    "polish_name": "Risotto z atramentem kałamarnicy",
+    "polish_name": "Risotto z atramentem mątwy",
     "category": "risotto",
     "ingredients": [
       {
@@ -1196,11 +1241,11 @@
       },
       {
         "it": "nero di seppia",
-        "pl": "atrament z kałamarnicy"
+        "pl": "atrament z mątwy"
       },
       {
         "it": "calamari",
-        "pl": "kalmar"
+        "pl": "kalmary"
       },
       {
         "it": "cipolla",
@@ -1219,7 +1264,8 @@
         "pl": "natka pietruszki"
       }
     ],
-    "image": "images/recipes/risotto_al_nero_di_seppia.jpg"
+    "image": "images/recipes/risotto_al_nero_di_seppia.jpg",
+    "region": "veneto"
   },
   {
     "id": 39,
@@ -1241,7 +1287,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "vino bianco",
@@ -1252,7 +1298,8 @@
         "pl": "natka pietruszki"
       }
     ],
-    "image": "images/recipes/risotto_ai_frutti_di_mare.jpg"
+    "image": "images/recipes/risotto_ai_frutti_di_mare.jpg",
+    "region": "veneto"
   },
   {
     "id": 40,
@@ -1285,7 +1332,8 @@
         "pl": "jajka"
       }
     ],
-    "image": "images/recipes/arancini_di_riso.jpg"
+    "image": "images/recipes/arancini_di_riso.jpg",
+    "region": "sicily"
   },
   {
     "id": 41,
@@ -1314,7 +1362,8 @@
         "pl": "bułka tarta"
       }
     ],
-    "image": "images/recipes/suppli_al_telefono.jpg"
+    "image": "images/recipes/suppli_al_telefono.jpg",
+    "region": "lazio"
   },
   {
     "id": 42,
@@ -1344,7 +1393,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "pasta",
@@ -1359,7 +1408,8 @@
         "pl": "parmezan"
       }
     ],
-    "image": "images/recipes/minestrone.jpg"
+    "image": "images/recipes/minestrone.jpg",
+    "region": null
   },
   {
     "id": 43,
@@ -1397,10 +1447,11 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       }
     ],
-    "image": "images/recipes/ribollita.jpg"
+    "image": "images/recipes/ribollita.jpg",
+    "region": "tuscany"
   },
   {
     "id": 44,
@@ -1426,14 +1477,15 @@
       },
       {
         "it": "pancetta",
-        "pl": "pancetta (boczek)"
+        "pl": "pancetta (boczek włoski)"
       },
       {
         "it": "panna",
         "pl": "śmietanka"
       }
     ],
-    "image": "images/recipes/zuppa_toscana.jpg"
+    "image": "images/recipes/zuppa_toscana.jpg",
+    "region": null
   },
   {
     "id": 45,
@@ -1447,7 +1499,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "sedano",
@@ -1470,7 +1522,8 @@
         "pl": "oliwa z oliwek"
       }
     ],
-    "image": "images/recipes/acquacotta.jpg"
+    "image": "images/recipes/acquacotta.jpg",
+    "region": "tuscany"
   },
   {
     "id": 46,
@@ -1499,7 +1552,8 @@
         "pl": "gałka muszkatołowa"
       }
     ],
-    "image": "images/recipes/stracciatella_alla_romana.jpg"
+    "image": "images/recipes/stracciatella_alla_romana.jpg",
+    "region": "lazio"
   },
   {
     "id": 47,
@@ -1533,14 +1587,15 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "gremolata",
-        "pl": "gremolata (natka pietruszki, cytryna, czosnek)"
+        "pl": "gremolata"
       }
     ],
-    "image": "images/recipes/osso_buco_alla_milanese.jpg"
+    "image": "images/recipes/osso_buco_alla_milanese.jpg",
+    "region": "lombardy"
   },
   {
     "id": 48,
@@ -1554,7 +1609,7 @@
       },
       {
         "it": "prosciutto crudo",
-        "pl": "szynka parmeńska"
+        "pl": "szynka dojrzewająca (np. parmeńska)"
       },
       {
         "it": "salvia",
@@ -1573,7 +1628,8 @@
         "pl": "mąka"
       }
     ],
-    "image": "images/recipes/saltimbocca_alla_romana.jpg"
+    "image": "images/recipes/saltimbocca_alla_romana.jpg",
+    "region": "lazio"
   },
   {
     "id": 49,
@@ -1587,7 +1643,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "vino rosso",
@@ -1614,7 +1670,8 @@
         "pl": "rozmaryn"
       }
     ],
-    "image": "images/recipes/pollo_alla_cacciatora.jpg"
+    "image": "images/recipes/pollo_alla_cacciatora.jpg",
+    "region": "tuscany"
   },
   {
     "id": 50,
@@ -1655,12 +1712,13 @@
         "pl": "bazylia"
       }
     ],
-    "image": "images/recipes/polpette_al_sugo.jpg"
+    "image": "images/recipes/polpette_al_sugo.jpg",
+    "region": null
   },
   {
     "id": 51,
     "italian_name": "Cotoletta alla Milanese",
-    "polish_name": "Cotelette (kotlet mediolański)",
+    "polish_name": "Kotlet mediolański",
     "category": "mięso",
     "ingredients": [
       {
@@ -1684,7 +1742,8 @@
         "pl": "cytryna"
       }
     ],
-    "image": "images/recipes/cotoletta_alla_milanese.jpg"
+    "image": "images/recipes/cotoletta_alla_milanese.jpg",
+    "region": "lombardy"
   },
   {
     "id": 52,
@@ -1709,7 +1768,8 @@
         "pl": "pieprz"
       }
     ],
-    "image": "images/recipes/bistecca_alla_fiorentina.jpg"
+    "image": "images/recipes/bistecca_alla_fiorentina.jpg",
+    "region": "tuscany"
   },
   {
     "id": 53,
@@ -1735,14 +1795,15 @@
       },
       {
         "it": "acciughe",
-        "pl": "anchovies"
+        "pl": "anchois"
       },
       {
         "it": "limone",
         "pl": "cytryna"
       }
     ],
-    "image": "images/recipes/vitello_tonnato.jpg"
+    "image": "images/recipes/vitello_tonnato.jpg",
+    "region": "piedmont"
   },
   {
     "id": 54,
@@ -1768,10 +1829,11 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       }
     ],
-    "image": "images/recipes/involtini_di_melanzane.jpg"
+    "image": "images/recipes/involtini_di_melanzane.jpg",
+    "region": null
   },
   {
     "id": 55,
@@ -1800,7 +1862,8 @@
         "pl": "bazylia"
       }
     ],
-    "image": "images/recipes/parmigiana_di_melanzane.jpg"
+    "image": "images/recipes/parmigiana_di_melanzane.jpg",
+    "region": "campania"
   },
   {
     "id": 56,
@@ -1841,7 +1904,8 @@
         "pl": "cukier"
       }
     ],
-    "image": "images/recipes/caponata.jpg"
+    "image": "images/recipes/caponata.jpg",
+    "region": "sicily"
   },
   {
     "id": 57,
@@ -1870,7 +1934,8 @@
         "pl": "sól"
       }
     ],
-    "image": "images/recipes/insalata_caprese.jpg"
+    "image": "images/recipes/insalata_caprese.jpg",
+    "region": "campania"
   },
   {
     "id": 58,
@@ -1903,12 +1968,13 @@
         "pl": "sól"
       }
     ],
-    "image": "images/recipes/bruschetta_al_pomodoro.jpg"
+    "image": "images/recipes/bruschetta_al_pomodoro.jpg",
+    "region": "lazio"
   },
   {
     "id": 59,
     "italian_name": "Carciofi alla Romana",
-    "polish_name": "Karczofy po rzymsku",
+    "polish_name": "Karczochy po rzymsku",
     "category": "warzywa",
     "ingredients": [
       {
@@ -1936,7 +2002,8 @@
         "pl": "cytryna"
       }
     ],
-    "image": "images/recipes/carciofi_alla_romana.jpg"
+    "image": "images/recipes/carciofi_alla_romana.jpg",
+    "region": "lazio"
   },
   {
     "id": 60,
@@ -1957,7 +2024,8 @@
         "pl": "sól"
       }
     ],
-    "image": "images/recipes/carciofi_fritti.jpg"
+    "image": "images/recipes/carciofi_fritti.jpg",
+    "region": "lazio"
   },
   {
     "id": 61,
@@ -1990,7 +2058,8 @@
         "pl": "olej do smażenia"
       }
     ],
-    "image": "images/recipes/mozzarella_in_carrozza.jpg"
+    "image": "images/recipes/mozzarella_in_carrozza.jpg",
+    "region": "campania"
   },
   {
     "id": 62,
@@ -2019,7 +2088,8 @@
         "pl": "oliwa z oliwek"
       }
     ],
-    "image": "images/recipes/frittata_di_zucchine.jpg"
+    "image": "images/recipes/frittata_di_zucchine.jpg",
+    "region": null
   },
   {
     "id": 63,
@@ -2056,7 +2126,8 @@
         "pl": "oliwki"
       }
     ],
-    "image": "images/recipes/focaccia_ligure.jpg"
+    "image": "images/recipes/focaccia_ligure.jpg",
+    "region": "liguria"
   },
   {
     "id": 64,
@@ -2085,12 +2156,13 @@
         "pl": "sól"
       }
     ],
-    "image": "images/recipes/ciabatta.jpg"
+    "image": "images/recipes/ciabatta.jpg",
+    "region": "veneto"
   },
   {
     "id": 65,
     "italian_name": "Piadina Romagnola",
-    "polish_name": "Piadina romagniola",
+    "polish_name": "Piadina romagnola",
     "category": "pieczywo",
     "ingredients": [
       {
@@ -2110,7 +2182,8 @@
         "pl": "sól"
       }
     ],
-    "image": "images/recipes/piadina_romagnola.jpg"
+    "image": "images/recipes/piadina_romagnola.jpg",
+    "region": "emilia-romagna"
   },
   {
     "id": 66,
@@ -2139,7 +2212,8 @@
         "pl": "rozmaryn"
       }
     ],
-    "image": "images/recipes/farinata_di_ceci.jpg"
+    "image": "images/recipes/farinata_di_ceci.jpg",
+    "region": "liguria"
   },
   {
     "id": 67,
@@ -2153,7 +2227,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "mozzarella",
@@ -2168,7 +2242,8 @@
         "pl": "oliwa z oliwek"
       }
     ],
-    "image": "images/recipes/pizza_margherita.jpg"
+    "image": "images/recipes/pizza_margherita.jpg",
+    "region": "campania"
   },
   {
     "id": 68,
@@ -2182,7 +2257,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "aglio",
@@ -2197,7 +2272,8 @@
         "pl": "oliwa z oliwek"
       }
     ],
-    "image": "images/recipes/pizza_marinara.jpg"
+    "image": "images/recipes/pizza_marinara.jpg",
+    "region": "campania"
   },
   {
     "id": 69,
@@ -2215,7 +2291,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "prosciutto cotto",
@@ -2234,7 +2310,8 @@
         "pl": "oliwki"
       }
     ],
-    "image": "images/recipes/pizza_quattro_stagioni.jpg"
+    "image": "images/recipes/pizza_quattro_stagioni.jpg",
+    "region": null
   },
   {
     "id": 70,
@@ -2263,7 +2340,8 @@
         "pl": "parmezan"
       }
     ],
-    "image": "images/recipes/pizza_quattro_formaggi.jpg"
+    "image": "images/recipes/pizza_quattro_formaggi.jpg",
+    "region": null
   },
   {
     "id": 71,
@@ -2277,7 +2355,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "mozzarella",
@@ -2285,14 +2363,15 @@
       },
       {
         "it": "prosciutto",
-        "pl": "szynka parmeńska"
+        "pl": "szynka"
       },
       {
         "it": "ricotta",
         "pl": "ricotta"
       }
     ],
-    "image": "images/recipes/calzone.jpg"
+    "image": "images/recipes/calzone.jpg",
+    "region": "campania"
   },
   {
     "id": 72,
@@ -2306,7 +2385,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "mozzarella",
@@ -2314,10 +2393,11 @@
       },
       {
         "it": "prosciutto",
-        "pl": "szynka parmeńska"
+        "pl": "szynka"
       }
     ],
-    "image": "images/recipes/panzerotti.jpg"
+    "image": "images/recipes/panzerotti.jpg",
+    "region": "apulia"
   },
   {
     "id": 73,
@@ -2327,7 +2407,7 @@
     "ingredients": [
       {
         "it": "maiale",
-        "pl": "wieprzowina (cała sztuka)"
+        "pl": "wieprzowina"
       },
       {
         "it": "aglio",
@@ -2339,7 +2419,7 @@
       },
       {
         "it": "finocchietto",
-        "pl": "fenkuł"
+        "pl": "dziki koper włoski"
       },
       {
         "it": "sale",
@@ -2350,17 +2430,18 @@
         "pl": "pieprz"
       }
     ],
-    "image": "images/recipes/porchetta.jpg"
+    "image": "images/recipes/porchetta.jpg",
+    "region": "umbria"
   },
   {
     "id": 74,
     "italian_name": "Cacciucco",
-    "polish_name": "Cacciucco (tuszkański gulasz rybny)",
+    "polish_name": "Cacciucco (toskański gulasz rybny)",
     "category": "ryby",
     "ingredients": [
       {
         "it": "pesce misto",
-        "pl": "mieszane ryby"
+        "pl": "różne ryby"
       },
       {
         "it": "crostacei",
@@ -2368,7 +2449,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "aglio",
@@ -2383,7 +2464,8 @@
         "pl": "papryczka chili"
       }
     ],
-    "image": "images/recipes/cacciucco.jpg"
+    "image": "images/recipes/cacciucco.jpg",
+    "region": "tuscany"
   },
   {
     "id": 75,
@@ -2397,7 +2479,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "aglio",
@@ -2412,7 +2494,8 @@
         "pl": "białe wino"
       }
     ],
-    "image": "images/recipes/zuppa_di_pesce.jpg"
+    "image": "images/recipes/zuppa_di_pesce.jpg",
+    "region": null
   },
   {
     "id": 76,
@@ -2422,7 +2505,7 @@
     "ingredients": [
       {
         "it": "baccalà",
-        "pl": "dorsz solony"
+        "pl": "solony dorsz"
       },
       {
         "it": "cipolla",
@@ -2438,14 +2521,15 @@
       },
       {
         "it": "acciughe",
-        "pl": "anchovies"
+        "pl": "anchois"
       },
       {
         "it": "parmigiano",
         "pl": "parmezan"
       }
     ],
-    "image": "images/recipes/baccala_alla_vicentina.jpg"
+    "image": "images/recipes/baccala_alla_vicentina.jpg",
+    "region": "veneto"
   },
   {
     "id": 77,
@@ -2459,7 +2543,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "olive",
@@ -2478,7 +2562,8 @@
         "pl": "papryczka chili"
       }
     ],
-    "image": "images/recipes/polpo_alla_luciana.jpg"
+    "image": "images/recipes/polpo_alla_luciana.jpg",
+    "region": "campania"
   },
   {
     "id": 78,
@@ -2492,7 +2577,7 @@
       },
       {
         "it": "prosciutto",
-        "pl": "szynka parmeńska"
+        "pl": "szynka"
       },
       {
         "it": "formaggio",
@@ -2511,7 +2596,8 @@
         "pl": "masło"
       }
     ],
-    "image": "images/recipes/involtini_di_vitello.jpg"
+    "image": "images/recipes/involtini_di_vitello.jpg",
+    "region": null
   },
   {
     "id": 79,
@@ -2521,14 +2607,15 @@
     "ingredients": [
       {
         "it": "prosciutto crudo",
-        "pl": "szynka parmeńska"
+        "pl": "szynka dojrzewająca (np. parmeńska)"
       },
       {
         "it": "melone",
         "pl": "melon"
       }
     ],
-    "image": "images/recipes/prosciutto_e_melone.jpg"
+    "image": "images/recipes/prosciutto_e_melone.jpg",
+    "region": null
   },
   {
     "id": 80,
@@ -2557,7 +2644,8 @@
         "pl": "rukola"
       }
     ],
-    "image": "images/recipes/carpaccio_di_manzo_.jpg"
+    "image": "images/recipes/carpaccio_di_manzo_.jpg",
+    "region": "veneto"
   },
   {
     "id": 81,
@@ -2594,7 +2682,8 @@
         "pl": "Marsala"
       }
     ],
-    "image": "images/recipes/tiramisu.jpg"
+    "image": "images/recipes/tiramisu.jpg",
+    "region": "veneto"
   },
   {
     "id": 82,
@@ -2623,7 +2712,8 @@
         "pl": "sos z owoców leśnych"
       }
     ],
-    "image": "images/recipes/panna_cotta.jpg"
+    "image": "images/recipes/panna_cotta.jpg",
+    "region": "piedmont"
   },
   {
     "id": 83,
@@ -2645,14 +2735,15 @@
       },
       {
         "it": "canditi",
-        "pl": "kandyzowane owoce"
+        "pl": "owoce kandyzowane"
       },
       {
         "it": "cioccolato",
         "pl": "czekolada"
       }
     ],
-    "image": "images/recipes/cannoli_siciliani.jpg"
+    "image": "images/recipes/cannoli_siciliani.jpg",
+    "region": "sicily"
   },
   {
     "id": 84,
@@ -2681,7 +2772,8 @@
         "pl": "wanilia"
       }
     ],
-    "image": "images/recipes/gelato.jpg"
+    "image": "images/recipes/gelato.jpg",
+    "region": null
   },
   {
     "id": 85,
@@ -2702,7 +2794,8 @@
         "pl": "wino Marsala"
       }
     ],
-    "image": "images/recipes/zabaglione_(zabaione).jpg"
+    "image": "images/recipes/zabaglione_(zabaione).jpg",
+    "region": "piedmont"
   },
   {
     "id": 86,
@@ -2720,10 +2813,6 @@
       },
       {
         "it": "canditi",
-        "pl": "kandyzowane owoce"
-      },
-      {
-        "it": "frutta candita",
         "pl": "owoce kandyzowane"
       },
       {
@@ -2731,7 +2820,8 @@
         "pl": "marcepan"
       }
     ],
-    "image": "images/recipes/cassata_siciliana.jpg"
+    "image": "images/recipes/cassata_siciliana.jpg",
+    "region": "sicily"
   },
   {
     "id": 87,
@@ -2749,7 +2839,7 @@
       },
       {
         "it": "canditi",
-        "pl": "kandyzowane owoce"
+        "pl": "owoce kandyzowane"
       },
       {
         "it": "burro",
@@ -2760,7 +2850,8 @@
         "pl": "cukier"
       }
     ],
-    "image": "images/recipes/panettone.jpg"
+    "image": "images/recipes/panettone.jpg",
+    "region": "lombardy"
   },
   {
     "id": 88,
@@ -2789,7 +2880,8 @@
         "pl": "wanilia"
       }
     ],
-    "image": "images/recipes/pandoro.jpg"
+    "image": "images/recipes/pandoro.jpg",
+    "region": "veneto"
   },
   {
     "id": 89,
@@ -2814,7 +2906,8 @@
         "pl": "wiśnie w syropie"
       }
     ],
-    "image": "images/recipes/zeppole_di_san_giuseppe.jpg"
+    "image": "images/recipes/zeppole_di_san_giuseppe.jpg",
+    "region": "campania"
   },
   {
     "id": 90,
@@ -2836,14 +2929,15 @@
       },
       {
         "it": "canditi",
-        "pl": "kandyzowane owoce"
+        "pl": "owoce kandyzowane"
       },
       {
         "it": "cannella",
         "pl": "cynamon"
       }
     ],
-    "image": "images/recipes/sfogliatella.jpg"
+    "image": "images/recipes/sfogliatella.jpg",
+    "region": "campania"
   },
   {
     "id": 91,
@@ -2860,7 +2954,8 @@
         "pl": "syrop rumowy"
       }
     ],
-    "image": "images/recipes/baba_al_rum.jpg"
+    "image": "images/recipes/baba_al_rum.jpg",
+    "region": "campania"
   },
   {
     "id": 92,
@@ -2885,7 +2980,8 @@
         "pl": "ekstrakt migdałowy"
       }
     ],
-    "image": "images/recipes/amaretti.jpg"
+    "image": "images/recipes/amaretti.jpg",
+    "region": "lombardy"
   },
   {
     "id": 93,
@@ -2914,7 +3010,8 @@
         "pl": "masło"
       }
     ],
-    "image": "images/recipes/cantucci_(biscotti).jpg"
+    "image": "images/recipes/cantucci_(biscotti).jpg",
+    "region": "tuscany"
   },
   {
     "id": 94,
@@ -2935,7 +3032,8 @@
         "pl": "wiśnie"
       }
     ],
-    "image": "images/recipes/pasticciotto_leccese.jpg"
+    "image": "images/recipes/pasticciotto_leccese.jpg",
+    "region": "apulia"
   },
   {
     "id": 95,
@@ -2960,7 +3058,8 @@
         "pl": "jajka"
       }
     ],
-    "image": "images/recipes/semifreddo__al_caffe.jpg"
+    "image": "images/recipes/semifreddo__al_caffe.jpg",
+    "region": null
   },
   {
     "id": 96,
@@ -2981,7 +3080,8 @@
         "pl": "kolorowe posypki"
       }
     ],
-    "image": "images/recipes/struffoli.jpg"
+    "image": "images/recipes/struffoli.jpg",
+    "region": "campania"
   },
   {
     "id": 97,
@@ -2990,12 +3090,12 @@
     "category": "deser",
     "ingredients": [
       {
-        "it": "impasto (jak panettone)",
+        "it": "impasto (come il panettone)",
         "pl": "ciasto jak panettone"
       },
       {
         "it": "canditi",
-        "pl": "kandyzowane owoce"
+        "pl": "owoce kandyzowane"
       },
       {
         "it": "mandorle",
@@ -3006,7 +3106,8 @@
         "pl": "lukier"
       }
     ],
-    "image": "images/recipes/colomba_pasquale.jpg"
+    "image": "images/recipes/colomba_pasquale.jpg",
+    "region": "lombardy"
   },
   {
     "id": 98,
@@ -3035,7 +3136,8 @@
         "pl": "rodzynki"
       }
     ],
-    "image": "images/recipes/sarde_in_saor.jpg"
+    "image": "images/recipes/sarde_in_saor.jpg",
+    "region": "veneto"
   },
   {
     "id": 99,
@@ -3068,7 +3170,8 @@
         "pl": "cytryna"
       }
     ],
-    "image": "images/recipes/fritto_misto_di_pesce.jpg"
+    "image": "images/recipes/fritto_misto_di_pesce.jpg",
+    "region": null
   },
   {
     "id": 100,
@@ -3082,7 +3185,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "aglio",
@@ -3101,6 +3204,7 @@
         "pl": "papryczka chili"
       }
     ],
-    "image": "images/recipes/gamberi_alla_busara.jpg"
+    "image": "images/recipes/gamberi_alla_busara.jpg",
+    "region": "friuli-venezia-giulia"
   }
 ]

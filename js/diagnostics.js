@@ -12,10 +12,18 @@
   let onlyErrors = false;
   let lastRows = []; // pamiętamy wyniki do eksportu
 
-  // Clear all registered players when diagnostics loads
-  if (typeof window.resetPlayers === 'function') {
-    window.resetPlayers();
-  }
+  // Kasowanie wyników wyłącznie na kliknięcie, nigdy przy samym otwarciu strony.
+  $("#reset-scores")?.addEventListener("click", () => {
+    if (!confirm("Czy na pewno chcesz wyzerować punkty wszystkich graczy?")) return;
+    const s = JSON.parse(localStorage.getItem("bellaScores") || "{}");
+    Object.keys(s).forEach((p) => (s[p] = 0));
+    localStorage.setItem("bellaScores", JSON.stringify(s));
+  });
+  $("#reset-players")?.addEventListener("click", () => {
+    if (!confirm("Czy na pewno chcesz skasować rejestr graczy?")) return;
+    localStorage.removeItem("bellaScores");
+    localStorage.removeItem("bellaCurrentPlayer");
+  });
 
   function sanitizeIssues(path) {
     if (!path) return [];

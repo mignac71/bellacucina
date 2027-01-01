@@ -1,381 +1,121 @@
-// Recipes page script
+import { $, $$, h, keepFocus, getRecipes, fail, progress, update, toggleIn, sentences, soundBtn, speak, glossed, openStage, toast, regionById, vocabulary, quizzable, shuffle, plural, ICON } from './core.js';
+import { REGIONS } from './data/regions.js';
+import { Q, runQuiz } from './quiz.js';
 
-let allRecipes = [];
+const CATS = { pasta: 'Makarony', risotto: 'Risotto', zupa: 'Zupy', 'mięso': 'Mięsa', ryby: 'Ryby', przystawka: 'Przystawki', warzywa: 'Warzywa', pizza: 'Pizza', pieczywo: 'Pieczywo', deser: 'Desery' };
+const fold = (s) => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+let recipes, cat = '', index, opened = null;
+const textOf = (r) => window.recipeInstructions?.[r.id];
 
-// Mapping of internal category codes to display names (Polish labels)
-const categoryLabels = {
-  'pasta': 'PASTA',
-  'risotto': 'RISOTTO',
-  'zupa': 'ZUPY',
-  'mięso': 'MIĘSO',
-  'ryby': 'RYBY',
-  'przystawka': 'PRZYSTAWKI',
-  'deser': 'DESERY',
-  'pizza': 'PIZZA',
-  'pieczywo': 'PIECZYWO',
-  'warzywa': 'WARZYWA'
-};
-
-// Mapping of category codes to image file names located in images/categories
-const categoryImages = {
-  'pasta': 'categories/pasta.png',
-  'risotto': 'categories/ryz.png',
-  'zupa': 'categories/zupa.png',
-  'mięso': 'categories/mieso.png',
-  'ryby': 'categories/ryby.png',
-  'przystawka': 'categories/przystawka.png',
-  'deser': 'categories/deser.png',
-  'pizza': 'categories/pizza.png',
-  'pieczywo': 'categories/pieczywo.png',
-  'warzywa': 'categories/warzywa.png'
-};
-
-// Generic cooking instructions per category in Italian and Polish. Placeholders
-// {it} and {pl} will be replaced with the recipe names. These provide
-// ogólny opis przygotowania dla każdej grupy dań.
-const categoryInstructions = {
-  'pasta': {
-    it: 'Cuoci la pasta al dente e prepara il condimento appropriato, quindi mescola con {it} e servi con formaggio grattugiato.',
-    pl: 'Ugotuj makaron al dente i przygotuj odpowiedni sos, następnie wymieszaj z daniem {pl} i podawaj z tartym serem.'
-  },
-  'risotto': {
-    it: 'Tosta il riso in burro o olio, aggiungi brodo poco a poco mescolando fino a quando il risotto {it} diventa cremoso.',
-    pl: 'Podsmaż ryż na maśle lub oliwie, następnie dodawaj bulion stopniowo, mieszając aż risotto {pl} stanie się kremowe.'
-  },
-  'zupa': {
-    it: 'Prepara un soffritto di verdure, aggiungi brodo e ingredienti del {it}, quindi cuoci finché tutto è tenero.',
-    pl: 'Przygotuj podsmażkę z warzyw, dodaj bulion i składniki {pl}, następnie gotuj aż wszystkie składniki będą miękkie.'
-  },
-  'mięso': {
-    it: 'Rosola la carne con aromi e cuocila lentamente nel sugo fino a quando il {it} sarà tenero e saporito.',
-    pl: 'Obsmaż mięso z przyprawami i gotuj powoli w sosie aż {pl} będzie miękkie i aromatyczne.'
-  },
-  'ryby': {
-    it: 'Cuoci il pesce alla griglia o in padella con olio, aglio e erbe aromatiche; servi il {it} con contorni leggeri.',
-    pl: 'Usmaż lub ugrilluj rybę na oliwie z czosnkiem i ziołami; podawaj {pl} z lekkimi dodatkami.'
-  },
-  'przystawka': {
-    it: 'Preparare gli ingredienti freschi, assemblare il piatto {it} e servire a temperatura ambiente.',
-    pl: 'Przygotuj świeże składniki, ułóż danie {pl} i podawaj w temperaturze pokojowej.'
-  },
-  'deser': {
-    it: 'Prepara la crema, monta gli strati e lascia raffreddare il dessert {it} in frigorifero prima di servire.',
-    pl: 'Przygotuj krem, ułóż warstwy i schłódź deser {pl} w lodówce przed podaniem.'
-  }
-};
-
-// --- Speech synthesis voice selection ---
-// Global variable to store selected Italian voice
-let ITALIAN_VOICE = null;
-
-// Pick the best available Italian voice based on preferred names (Siri/Enhanced) and language
-function bestItalianVoice(voices) {
-  const preferNames = ['Siri', 'Enhanced', 'Federica', 'Alice', 'Luca', 'Silvia', 'Paolo'];
-  const itVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('it'));
-  if (!itVoices.length) return null;
-  // sort by preference: voices containing one of preferNames come first
-  itVoices.sort((a, b) => {
-    const aIndex = preferNames.findIndex(name => (a.name || '').includes(name));
-    const bIndex = preferNames.findIndex(name => (b.name || '').includes(name));
-    return (aIndex === -1 ? 999 : aIndex) - (bIndex === -1 ? 999 : bIndex);
-  });
-  return itVoices[0];
+function list() {
+  const p = progress(), words = fold($('#q').value).split(/\s+/).filter(Boolean), region = $('#region').value, mine = $('#mine').value;
+  const found = recipes.filter((r) => (!cat || r.category === cat) && (!region || r.region === region)
+    && (!mine || (mine === 'new' ? !p.viewedRecipes.includes(r.id) : p[mine].includes(r.id))) && words.every((w) => index.get(r.id).includes(w)));
+  $('#count').textContent = `${found.length} ${plural(found.length, 'przepis', 'przepisy', 'przepisów')}`;
+  $('#list').replaceChildren(...(found.length ? found.map((r) => h('a', { class: 'recipe', href: `#r${r.id}` }, h('img', { src: r.image, alt: '', loading: 'lazy', width: 400, height: 300 }),
+    p.cooked.includes(r.id) ? h('span', { class: 'flag' }, 'Ugotowane') : p.favorites.includes(r.id) ? h('span', { class: 'flag' }, 'Ulubione') : null,
+    h('h3', { lang: 'it' }, r.italian_name), h('p', {}, r.polish_name === r.italian_name ? '' : r.polish_name), r.region ? h('p', { class: 'quiet' }, regionById(r.region).pl) : null))
+    : [h('div', {}, h('p', {}, 'Nic nie pasuje do tych filtrów.'), h('button', { class: 'btn', type: 'button', onclick: () => { $('#q').value = $('#region').value = $('#mine').value = ''; cat = ''; chips(); list(); } }, 'Wyczyść filtry'))]));
+}
+function chips() {
+  $('#cats').replaceChildren(...[['', 'Wszystko'], ...Object.entries(CATS)].map(([k, t]) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(k === cat), onclick: () => { const refocus = keepFocus(); cat = k; chips(); list(); refocus(); } }, t)));
 }
 
-// Load voices (asynchronously if necessary) and select the best Italian voice. Accepts a callback to run after selection.
-function loadItalianVoice(callback) {
-  if (!('speechSynthesis' in window)) {
-    callback(null);
-    return;
-  }
-  const synth = window.speechSynthesis;
-  // If voices are already available, pick and return
-  const selectVoice = () => {
-    const voices = synth.getVoices();
-    if (!voices || !voices.length) {
-      callback(null);
-      return;
-    }
-    // Try to load saved voice from localStorage
-    let savedName = null;
-    try {
-      savedName = localStorage.getItem('bella_it_voice');
-    } catch (e) {
-      console.warn('localStorage unavailable, cannot load voice preference:', e);
-    }
-    let chosen = null;
-    if (savedName) {
-      chosen = voices.find(v => v.name === savedName);
-    }
-    if (!chosen) {
-      chosen = bestItalianVoice(voices);
-    }
-    ITALIAN_VOICE = chosen;
-    if (chosen) {
-      try {
-        localStorage.setItem('bella_it_voice', chosen.name);
-      } catch (e) {
-        console.warn('localStorage unavailable, cannot save voice preference:', e);
-      }
-    }
-    callback(chosen);
+/* minutnik: czas czytany z polskiego kroku */
+function minutes(pl) {
+  const hm = pl.match(/(\d+)\s*godzin\S*\s+i\s+(\d+)\s*minut/); if (hm) return +hm[1] * 60 + +hm[2];
+  if (/\d\s*godzin/.test(pl)) pl = pl.replace(/co \d+ minut\S*/g, '');
+  const m = pl.match(/(\d+)(?:[–-](\d+))?\s*minut/); if (m) return +m[1];
+  if (/półtorej godziny/.test(pl)) return 90;
+  const g = pl.match(/(\d+)(?:,(\d))?(?:[–-]\d+)?\s*godzin/); if (g) return +g[1] * 60 + (g[2] ? +g[2] * 6 : 0);
+  return /(przez|na|co najmniej) godzinę/.test(pl) ? 60 : 0;
+}
+const running = new Set();
+function timerBtn(min) {
+  const label = min >= 60 ? `${Math.floor(min / 60)} godz.${min % 60 ? ` ${min % 60} min` : ''}` : `${min} min`;
+  let id = null, end;
+  const txt = h('span', {}, `Minutnik: ${label}`);
+  const b = h('button', { class: 'btn ghost small timer', type: 'button', onclick: () => {
+    if (id) { stop(); return; }
+    end = Date.now() + min * 60000; b.classList.add('run'); tick(); id = setInterval(tick, 500); running.add(id);
+  } }, h('span', { html: ICON.clock, style: 'display:flex' }), txt);
+  const stop = () => { clearInterval(id); running.delete(id); id = null; b.classList.remove('run'); txt.textContent = `Minutnik: ${label}`; };
+  const tick = () => {
+    const s = Math.max(0, Math.round((end - Date.now()) / 1000));
+    txt.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}, zatrzymaj`;
+    if (!s) { stop(); toast(`Minęło: ${label}`); speak('È pronto!'); beep(); }
   };
-
-  // Some browsers (e.g., Safari) asynchronously load voices and trigger voiceschanged
-  if (synth.getVoices().length !== 0) {
-    selectVoice();
-  } else {
-    synth.onvoiceschanged = () => {
-      selectVoice();
-    };
-  }
+  return b;
+}
+function beep() {
+  try { const c = new AudioContext(); [0, 0.3, 0.6].forEach((t) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.value = 0.15; o.connect(g).connect(c.destination); o.start(c.currentTime + t); o.stop(c.currentTime + t + 0.15); }); setTimeout(() => c.close(), 1500); } catch { /* bez dźwięku */ }
 }
 
-// On DOM ready, preload Italian voice so it is ready for later utterances
-document.addEventListener('DOMContentLoaded', () => {
-  loadItalianVoice(() => {});
-});
-
-// Initialize recipe list from embedded global variable
-function loadRecipes() {
-  if (Array.isArray(window.recipesData)) {
-    allRecipes = window.recipesData;
-    displayRecipes();
-  } else {
-    console.error('Dane przepisów nie są dostępne.');
-  }
-}
-
-// Filter and render recipes based on search text and category
-function displayRecipes() {
-  const listEl = document.getElementById('recipe-list');
-  if (!listEl) return;
-  const searchText = document.getElementById('search-input')?.value.toLowerCase().trim() || '';
-  const filterCategory = document.getElementById('category-filter')?.value || 'all';
-
-  // Clear list
-  listEl.innerHTML = '';
-
-  // Filter recipes by search text and category filter
-  const filtered = allRecipes.filter((recipe) => {
-    const matchesName =
-      recipe.italian_name.toLowerCase().includes(searchText) ||
-      recipe.polish_name.toLowerCase().includes(searchText);
-    const matchesCategory = filterCategory === 'all' || recipe.category === filterCategory;
-    return matchesName && matchesCategory;
-  });
-
-  // Group recipes by category
-  const grouped = {};
-  filtered.forEach((rec) => {
-    const cat = rec.category;
-    if (!grouped[cat]) grouped[cat] = [];
-    grouped[cat].push(rec);
-  });
-
-  // Determine order of categories: use keys defined in categoryLabels mapping
-  const categoryOrder = Object.keys(categoryLabels);
-
-  categoryOrder.forEach((cat) => {
-    if (!grouped[cat] || grouped[cat].length === 0) return;
-    // Section container for each category
-    const section = document.createElement('section');
-    section.className = 'category-section';
-
-    // Category header with image
-    const header = document.createElement('div');
-    header.className = 'category-header';
-    const img = document.createElement('img');
-    img.src = `images/${categoryImages[cat]}`;
-    img.alt = categoryLabels[cat];
-    img.className = 'category-image';
-    header.appendChild(img);
-    const h3 = document.createElement('h3');
-    h3.textContent = categoryLabels[cat];
-    header.appendChild(h3);
-    section.appendChild(header);
-
-    // List of recipes in this category
-    grouped[cat].forEach((recipe) => {
-      const detailsEl = document.createElement('details');
-      detailsEl.className = 'recipe-item';
-      // Save Italian name for pronunciation on toggle
-      detailsEl.setAttribute('data-title', recipe.italian_name);
-
-      const summaryEl = document.createElement('summary');
-      summaryEl.className = 'recipe-summary';
-      // Create a title span containing the recipe number, Italian name and Polish name.
-      // We no longer display images on individual recipe rows; only category headers have images.
-      const titleSpan = document.createElement('span');
-      titleSpan.innerHTML = `<strong>${recipe.id}. ${recipe.italian_name}</strong> / ${recipe.polish_name}`;
-      summaryEl.appendChild(titleSpan);
-      detailsEl.appendChild(summaryEl);
-
-      const contentDiv = document.createElement('div');
-      contentDiv.className = 'ingredients-list';
-
-      // If the recipe has a photo defined, display it at the top right below the title.
-      // We also show a small attribution line referencing the source of the image.
-      if (recipe.image) {
-        const imgEl = document.createElement('img');
-        imgEl.src = recipe.image;
-        imgEl.alt = recipe.italian_name;
-        imgEl.className = 'recipe-photo';
-        contentDiv.appendChild(imgEl);
-        // Add source line if provided
-        if (recipe.source) {
-          const sourceEl = document.createElement('div');
-          sourceEl.className = 'image-source';
-          sourceEl.textContent = recipe.source;
-          contentDiv.appendChild(sourceEl);
-        }
-      }
-
-      const list = document.createElement('ul');
-      recipe.ingredients.forEach((ing) => {
-        const li = document.createElement('li');
-        li.innerHTML = `<span class="it-name" data-word="${ing.it}" title="Kliknij, aby odsłuchać wymowę">${ing.it}</span> – ${ing.pl}`;
-        list.appendChild(li);
-      });
-      contentDiv.appendChild(list);
-      // Add detailed cooking description. Prefer recipe‑specific instructions if available;
-      // otherwise fall back to generic category description. Each Italian
-      // description is wrapped in a span with class it-desc to allow
-      // pronunciation on click. The Polish description is displayed
-      // normally. Note: recipe.id is guaranteed to exist.
-      let itDesc;
-      let plDesc;
-      if (window.recipeInstructions && window.recipeInstructions[recipe.id]) {
-        const details = window.recipeInstructions[recipe.id];
-        itDesc = details.it;
-        plDesc = details.pl;
-      } else {
-        const instr = categoryInstructions[recipe.category];
-        if (instr) {
-          itDesc = instr.it.replace('{it}', recipe.italian_name);
-          plDesc = instr.pl.replace('{pl}', recipe.polish_name);
-        }
-      }
-      if (itDesc && plDesc) {
-        const descDiv = document.createElement('div');
-        descDiv.className = 'recipe-description';
-
-        const prepLabel = document.createElement('em');
-        prepLabel.textContent = 'Przygotowanie:';
-        descDiv.appendChild(prepLabel);
-
-        const itSentences = itDesc.match(/[^.!?]+[.!?]+/g) || [itDesc];
-        const plSentences = plDesc.match(/[^.!?]+[.!?]+/g) || [plDesc];
-
-        itSentences.forEach((itSentence, idx) => {
-          const pair = document.createElement('div');
-          pair.className = 'desc-pair';
-
-          const itSpan = document.createElement('span');
-          itSpan.className = 'it-desc';
-          itSpan.dataset.text = itSentence.trim();
-          itSpan.textContent = itSentence.trim();
-          pair.appendChild(itSpan);
-
-          const plSpan = document.createElement('span');
-          plSpan.className = 'pl-desc';
-          plSpan.textContent = (plSentences[idx] || '').trim();
-          pair.appendChild(plSpan);
-
-          descDiv.appendChild(pair);
-        });
-
-        contentDiv.appendChild(descDiv);
-      }
-
-      detailsEl.appendChild(contentDiv);
-
-      // Add toggle event to pronounce the recipe title when opened
-      detailsEl.addEventListener('toggle', (ev) => {
-        if (detailsEl.open) {
-          const title = detailsEl.getAttribute('data-title');
-          pronounceItalian(title);
-        }
-      });
-
-      section.appendChild(detailsEl);
-    });
-    listEl.appendChild(section);
-  });
-
-  // After DOM is built, attach event listeners to ingredient names
-  attachPronounceEvents();
-
-  // Attach pronunciation to Italian descriptions. Each .it-desc element
-  // will read its text aloud when clicked. Using a separate handler
-  // avoids pronouncing immediately upon render.
-  const descElems = document.querySelectorAll('.it-desc');
-  descElems.forEach((elem) => {
-    elem.addEventListener('click', (ev) => {
-      ev.stopPropagation();
-      const text = elem.dataset.text || elem.textContent;
-      pronounceItalian(text);
-    });
-  });
-}
-
-// Attach pronunciation event listeners to buttons
-function attachPronounceEvents() {
-  // Rejestrujemy zdarzenia na każdym elemencie z klasą it-name. Po kliknięciu
-  // odtwarzamy włoską wymowę zapisanej frazy. Zatrzymujemy propagację, żeby
-  // zapobiec składaniu szczegółów bezpośrednio.
-  const names = document.querySelectorAll('.it-name');
-  names.forEach((span) => {
-    span.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const word = span.getAttribute('data-word');
-      pronounceItalian(word);
-    });
-  });
-}
-
-// Pronounce a given Italian word using Web Speech API
-function pronounceItalian(word) {
-  if (!('speechSynthesis' in window)) {
-    alert('Twoja przeglądarka nie obsługuje syntezy mowy.');
-    return;
-  }
-  const synth = window.speechSynthesis;
-  // Ensure we have a voice loaded; if not, load asynchronously and speak after
-  const speakNow = () => {
-    const utterance = new SpeechSynthesisUtterance(word);
-    utterance.lang = 'it-IT';
-    // fine‑tune rate and pitch for more natural sound on mobile
-    // Slightly slower rate and neutral pitch yield a more natural
-    // pronunciation on some devices (e.g., iOS). Feel free to adjust
-    // these values if you prefer a different cadence.
-    utterance.rate = 0.9;
-    utterance.pitch = 1.0;
-    if (ITALIAN_VOICE) {
-      utterance.voice = ITALIAN_VOICE;
-    }
-    // Cancel any queued speech, then speak after slight delay to avoid interruptions
-    synth.cancel();
-    setTimeout(() => synth.speak(utterance), 50);
+function steps(r) { const t = textOf(r); if (!t) return []; const pl = sentences(t.pl); return sentences(t.it).map((it, i) => ({ it, pl: pl[i] || '' })); }
+function view(r) {
+  const st = steps(r);
+  update((p) => { if (!p.viewedRecipes.includes(r.id)) p.viewedRecipes.push(r.id); });
+  const stage = openStage(r.polish_name, { wide: true, onClose: () => { running.forEach(clearInterval); running.clear(); opened = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); list(); } });
+  opened = stage; stage.id = r.id;
+  const flag = (field, on, off) => {
+    const b = h('button', { class: 'btn ghost', type: 'button', onclick: () => { toggleIn(field, r.id); paint(); } });
+    const paint = () => { const yes = progress()[field].includes(r.id); b.textContent = yes ? on : off; b.setAttribute('aria-pressed', String(yes)); b.classList.toggle('ghost', !yes); };
+    paint(); return b;
   };
-  if (!ITALIAN_VOICE) {
-    loadItalianVoice(() => speakNow());
-  } else {
-    speakNow();
+  const stepsBox = h('div', { class: 'mode-both' }, h('ol', { class: 'steps' }, st.map((s) => {
+    const min = minutes(s.pl), pl = h('p', { class: 'step-pl' }, s.pl);
+    return h('li', {}, h('p', { class: 'step-it' }, glossed(s.it, r), ' ', soundBtn(s.it)), pl, h('div', { class: 'row' }, h('button', { class: 'link reveal', type: 'button', onclick: () => pl.classList.toggle('show') }, 'Pokaż tłumaczenie'), min ? timerBtn(min) : null));
+  })));
+  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Język kroków' }, [['both', 'Oba języki'], ['it', 'Po włosku'], ['pl', 'Po polsku']].map(([m, t]) => h('button', { type: 'button', 'aria-pressed': String(m === 'both'), onclick: (e) => { stepsBox.className = `mode-${m}`; [...seg.children].forEach((x) => x.setAttribute('aria-pressed', String(x === e.currentTarget))); } }, t)));
+  const reg = r.region && regionById(r.region);
+  const words = quizzable(r.ingredients.filter((i) => !i.it.includes('(')));
+  stage.body.append(
+    h('div', { class: 'rv-top' }, h('img', { src: r.image, alt: r.polish_name }), h('div', {}, h('p', { class: 'rv-name', lang: 'it' }, r.italian_name), h('p', {}, soundBtn(r.italian_name), ' ', r.polish_name),
+      reg ? h('p', { class: 'lead' }, 'Region: ', h('a', { href: `recipes.html?region=${reg.id}` }, reg.pl)) : h('p', { class: 'lead' }, r.id === 44 ? 'Danie kuchni włosko-amerykańskiej.' : 'Danie znane w całych Włoszech.'),
+      h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => cook(r, st) }, 'Gotuj krok po kroku'), flag('favorites', 'W ulubionych', 'Dodaj do ulubionych'), flag('cooked', 'Ugotowane', 'Oznacz jako ugotowane')))),
+    h('div', { class: 'rv-main' },
+      h('section', {}, h('h2', {}, 'Składniki'), h('ul', { class: 'ingredients' }, r.ingredients.map((i) => h('li', {}, h('label', {}, h('input', { type: 'checkbox' }), h('span', {}, h('b', { lang: 'it' }, i.it), h('small', {}, i.pl))), soundBtn(i.it)))),
+        h('div', { class: 'row', style: 'margin-top:1rem' }, h('button', { class: 'btn ghost small', type: 'button', onclick: () => copyList(r) }, 'Kopiuj listę zakupów'), words.length > 1 ? h('button', { class: 'btn ghost small', type: 'button', onclick: () => check(r, words) }, 'Sprawdź się') : null)),
+      h('section', {}, h('div', { class: 'step-head' }, h('h2', {}, 'Przygotowanie'), seg), stepsBox)));
+}
+async function copyList(r) {
+  const t = `${r.italian_name}\n${r.ingredients.map((i) => `- ${i.it} (${i.pl})`).join('\n')}`;
+  try { await navigator.clipboard.writeText(t); toast('Lista zakupów skopiowana'); } catch { toast('Przeglądarka nie pozwoliła skopiować listy'); }
+}
+function check(r, words) {
+  const stage = openStage(`Składniki: ${r.italian_name}`), pool = quizzable(vocabulary(recipes)).filter((w) => w.group !== 'Czynności w kuchni' && w.group !== 'Naczynia i miary');
+  const go = () => runQuiz(stage, { questions: shuffle(words).map((w, i) => (i % 2 ? Q.toIt : Q.toPl)(w, pool)), again: go });
+  go();
+}
+function cook(r, st) {
+  let i = 0, lock;
+  const stage = openStage(r.italian_name, { onClose: () => { closed = true; lock?.release(); } });
+  let closed = false;
+  navigator.wakeLock?.request('screen').then((l) => { if (closed) l.release(); else lock = l; }).catch(() => {});
+  const timers = st.map((s) => { const m = minutes(s.pl); return m ? timerBtn(m) : null; }); // trwają też po zmianie kroku
+  const draw = () => {
+    const s = st[i];
+    stage.body.replaceChildren(h('div', { class: 'cook' }, h('p', { class: 'quiet' }, `Krok ${i + 1} z ${st.length}`), h('p', { class: 'step-it' }, glossed(s.it, r), ' ', soundBtn(s.it)), h('p', { class: 'step-pl' }, s.pl), h('div', { class: 'row' }, timers),
+      h('div', { class: 'row' }, i ? h('button', { class: 'btn ghost', type: 'button', onclick: () => { i--; draw(); } }, 'Wstecz') : null,
+        h('button', { class: 'btn', type: 'button', onclick: () => { if (i < st.length - 1) { i++; draw(); speak(st[i].it); } else { update((p) => { if (!p.cooked.includes(r.id)) p.cooked.push(r.id); }); stage.close(); toast('Buon appetito! Danie oznaczone jako ugotowane.'); } } }, i < st.length - 1 ? 'Następny krok' : 'Gotowe, do stołu!'))));
+    timers.forEach((t, n) => { if (t) t.hidden = n !== i && !t.classList.contains('run'); if (t) t.style.display = t.hidden ? 'none' : ''; });
+  };
+  draw();
+}
+function route() {
+  const id = +(location.hash.match(/^#r(\d+)$/)?.[1] || 0), r = recipes.find((x) => x.id === id);
+  if (r && !opened) view(r); else if (!r && opened) {
+    // „Wstecz” w trybie gotowania zamyka tylko jego okno, a minutniki idą dalej
+    const open = $$('dialog[open]');
+    if (open.length > 1) { history.pushState(null, '', `#r${opened.id}`); open.at(-1).close(); } else opened.close();
   }
 }
-
-// Initialize page after recipe data has been loaded externally.
-// This function is called from recipes.html once the JSON data
-// has been fetched and assigned to `window.recipesData`.
-window.initRecipesPage = function () {
-  loadRecipes();
-  const searchInput = document.getElementById('search-input');
-  const categorySelect = document.getElementById('category-filter');
-  if (searchInput) {
-    searchInput.addEventListener('input', displayRecipes);
-  }
-  if (categorySelect) {
-    categorySelect.addEventListener('change', displayRecipes);
-  }
-};
+getRecipes().then((data) => {
+  recipes = data;
+  index = new Map(recipes.map((r) => [r.id, fold([r.italian_name, r.polish_name, r.category, r.region ? regionById(r.region).pl : '', ...r.ingredients.flatMap((i) => [i.it, i.pl])].join(' '))]));
+  const used = new Set(recipes.map((r) => r.region).filter(Boolean));
+  $('#region').append(h('option', { value: '' }, 'wszystkie'), ...REGIONS.filter((r) => used.has(r.id)).map((r) => h('option', { value: r.id }, r.pl)));
+  const wanted = new URLSearchParams(location.search).get('region'); if (used.has(wanted)) $('#region').value = wanted;
+  ['#q', '#region', '#mine'].forEach((s) => $(s).addEventListener('input', list));
+  chips(); list(); route(); addEventListener('hashchange', route);
+}).catch((e) => fail($('#list'), e));
