@@ -1,7 +1,7 @@
 // Service Worker for Bella Cucina PWA
 // Provides offline functionality and caching
 
-const CACHE_NAME = 'bella-cucina-v1';
+const CACHE_NAME = 'bella-cucina-v2';
 const ASSETS_TO_CACHE = [
     '/',
     '/index.html',
