@@ -35,6 +35,8 @@ button{cursor:pointer}
 button:disabled{cursor:default}
 :focus-visible{outline:3px solid var(--pomodoro);outline-offset:3px}
 .hero :focus-visible,.topbar :focus-visible{outline-color:#fff}
+.region-card :focus-visible{outline-color:var(--pomodoro)}
+.today .daily :focus-visible,.stage-bar :focus-visible{outline-color:#fff}
 .skip{position:absolute;left:-999px;background:var(--semola);color:#14224a;padding:.5rem 1rem;z-index:9}
 .skip:focus{left:.5rem;top:.5rem}
 .wrap{max-width:76rem;margin:0 auto;padding:3.5rem 1.25rem 0}
@@ -185,7 +187,7 @@ dialog.stage{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-hei
 .toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:#14224a;color:#fff;border:2px solid var(--semola);padding:.75rem 1.25rem;z-index:20;max-width:min(92vw,34rem);width:max-content}
 .gloss{background:none;border:0;padding:0;font-weight:inherit;border-bottom:2px dotted var(--mark)}
 .gloss:hover{background:var(--semola);color:#14224a}
-.wordpop{position:fixed;z-index:15;background:var(--bg);border:2px solid var(--carta-light);padding:.6rem .9rem;max-width:17rem;display:grid;gap:.4rem;justify-items:start}
+.wordpop{font:400 1.1875rem/1.5 var(--body);color:var(--ink);position:fixed;z-index:15;background:var(--bg);border:2px solid var(--carta-light);padding:.6rem .9rem;max-width:17rem;display:grid;gap:.4rem;justify-items:start}
 .wordpop-head{display:flex;align-items:center;gap:.5rem;font-size:1.3rem}
 
 /* widok przepisu */
@@ -332,7 +334,6 @@ input[type=range]{width:100%;accent-color:var(--pomodoro);height:2.5rem}
 .dark .l1{background:#4a69ab}.dark .l2{background:#7f9fe6}.dark .l3{background:#cddafb}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem 2rem;list-style:none;padding:0}
 .badges li{display:flex;gap:.8rem;align-items:center;line-height:1.25}
-.badges li.off{opacity:.65}
 .badges .tick{width:2.6rem;height:2.6rem}
 .badges .off .tick{background:none;border:2px dashed var(--soft)}
 .badges small{display:block;color:var(--soft)}

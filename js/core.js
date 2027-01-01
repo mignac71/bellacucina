@@ -116,8 +116,19 @@ export async function getRecipes() {
     const r = await fetch('data/recipes.json');
     if (!r.ok) throw new Error(`recipes.json: ${r.status}`);
     cache = await r.json();
+    migrateOldWords(cache);
   }
   return cache;
+}
+// Stara wersja zapisywała część poznanych słów bez statystyk, czasem po polsku.
+function migrateOldWords(recipes) {
+  const all = stats(), voc = vocabulary(recipes); let changed = false;
+  for (const x of progress().wordsLearned) {
+    const hits = voc.filter((w) => w.it === x || w.pl === x);
+    if (!hits.length || hits.some((w) => all[w.it])) continue;
+    all[hits[0].it] = { right: 1, wrong: 0, box: 1, due: '' }; changed = true;
+  }
+  if (changed) save('bellaFlashcardStats', all);
 }
 export const regionById = (id) => REGIONS.find((r) => r.id === id);
 const groupOf = {};
@@ -180,10 +191,10 @@ function showWord(anchor, it, pl) {
   pop?.remove();
   speak(it);
   const mine = load('bellaMyWords', []);
-  const known = mine.some((w) => w.it === it) || VERBS[it] || KITCHEN[it];
-  const addBtn = known ? h('span', { class: 'quiet' }, 'Jest już w fiszkach') : h('button', { class: 'btn small', type: 'button', onclick: () => { save('bellaMyWords', [...load('bellaMyWords', []), { it, pl }]); toast(`Dodano „${it}” do twoich słówek`); pop.remove(); } }, 'Dodaj do fiszek');
-  pop = h('div', { class: 'wordpop', role: 'status' }, h('div', { class: 'wordpop-head' }, h('b', { lang: 'it' }, it), soundBtn(it)), h('div', {}, pl), addBtn);
-  (anchor.closest('dialog') || document.body).append(pop);
+  const known = mine.some((w) => w.it === it) || VERBS[it] || KITCHEN[it] || (cache || []).some((r) => r.ingredients.some((i) => i.it.toLowerCase() === it));
+  const addBtn = known ? h('span', { class: 'quiet' }, 'Jest już w fiszkach') : h('button', { class: 'btn small', type: 'button', onclick: () => { save('bellaMyWords', [...load('bellaMyWords', []), { it, pl }]); toast(`Dodano „${it}” do twoich słówek`); pop.remove(); anchor.focus(); } }, 'Dodaj do fiszek');
+  pop = h('div', { class: 'wordpop', role: 'status' }, h('div', { class: 'wordpop-head' }, h('b', { lang: 'it' }, it), soundBtn(it)), h('div', { lang: 'pl' }, pl), addBtn);
+  anchor.after(pop); // zaraz po słowie, żeby dało się tam dojść klawiaturą
   const r = anchor.getBoundingClientRect(), w = pop.offsetWidth, ht = pop.offsetHeight;
   pop.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, r.left))}px`;
   pop.style.top = `${r.bottom + ht + 12 > innerHeight ? r.top - ht - 8 : r.bottom + 8}px`;
@@ -193,18 +204,25 @@ document.addEventListener('scroll', () => pop?.remove(), true);
 
 /* ---------- komunikaty i okno zadania ---------- */
 export function toast(text) {
-  const host = $('dialog[open]') || document.body;
+  const host = $$('dialog[open]').at(-1) || document.body; // okno na wierzchu
   $('.toast')?.remove();
   const t = h('div', { class: 'toast', role: 'status' }, text);
   host.append(t); setTimeout(() => t.remove(), 4200);
 }
+// Po przerysowaniu listy przywraca fokus na element stojący w tym samym miejscu.
+export function keepFocus() {
+  const el = document.activeElement, host = el?.parentElement?.closest('[id]');
+  const all = () => [...host.querySelectorAll('a,button')], i = host ? all().indexOf(el) : -1;
+  return () => { if (i >= 0 && !el.isConnected && host.isConnected) all()[i]?.focus({ preventScroll: true }); };
+}
 // Pełnoekranowe okno na gry, lekcje i przepisy.
 export function openStage(title, { onClose, wide } = {}) {
+  const refocus = keepFocus();
   const body = h('div', { class: 'stage-body' });
   const head = h('h2', { class: 'stage-title', tabindex: '-1', autofocus: '' }, title);
   const dlg = h('dialog', { class: `stage${wide ? ' wide' : ''}`, 'aria-label': title },
     h('div', { class: 'stage-bar' }, head, h('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Zamknij', html: ICON.close, onclick: () => dlg.close() })), body);
-  dlg.addEventListener('close', () => { synth?.cancel(); body.dispatchEvent(new Event('stage-close')); dlg.remove(); if (!$('dialog[open]')) document.body.classList.remove('locked'); onClose?.(); });
+  dlg.addEventListener('close', () => { synth?.cancel(); body.dispatchEvent(new Event('stage-close')); dlg.remove(); if (!$('dialog[open]')) document.body.classList.remove('locked'); onClose?.(); refocus(); });
   document.body.append(dlg); document.body.classList.add('locked'); dlg.showModal();
   return { body, close: () => dlg.close(), setTitle: (t) => { head.textContent = t; } };
 }

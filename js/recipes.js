@@ -1,4 +1,4 @@
-import { $, h, getRecipes, fail, progress, update, toggleIn, sentences, soundBtn, speak, glossed, openStage, toast, regionById, vocabulary, quizzable, shuffle, plural, ICON } from './core.js';
+import { $, $$, h, keepFocus, getRecipes, fail, progress, update, toggleIn, sentences, soundBtn, speak, glossed, openStage, toast, regionById, vocabulary, quizzable, shuffle, plural, ICON } from './core.js';
 import { REGIONS } from './data/regions.js';
 import { Q, runQuiz } from './quiz.js';
 
@@ -18,11 +18,13 @@ function list() {
     : [h('div', {}, h('p', {}, 'Nic nie pasuje do tych filtrów.'), h('button', { class: 'btn', type: 'button', onclick: () => { $('#q').value = $('#region').value = $('#mine').value = ''; cat = ''; chips(); list(); } }, 'Wyczyść filtry'))]));
 }
 function chips() {
-  $('#cats').replaceChildren(...[['', 'Wszystko'], ...Object.entries(CATS)].map(([k, t]) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(k === cat), onclick: () => { cat = k; chips(); list(); } }, t)));
+  $('#cats').replaceChildren(...[['', 'Wszystko'], ...Object.entries(CATS)].map(([k, t]) => h('button', { class: 'chip', type: 'button', 'aria-pressed': String(k === cat), onclick: () => { const refocus = keepFocus(); cat = k; chips(); list(); refocus(); } }, t)));
 }
 
 /* minutnik: czas czytany z polskiego kroku */
 function minutes(pl) {
+  const hm = pl.match(/(\d+)\s*godzin\S*\s+i\s+(\d+)\s*minut/); if (hm) return +hm[1] * 60 + +hm[2];
+  if (/\d\s*godzin/.test(pl)) pl = pl.replace(/co \d+ minut\S*/g, '');
   const m = pl.match(/(\d+)(?:[–-](\d+))?\s*minut/); if (m) return +m[1];
   if (/półtorej godziny/.test(pl)) return 90;
   const g = pl.match(/(\d+)(?:,(\d))?(?:[–-]\d+)?\s*godzin/); if (g) return +g[1] * 60 + (g[2] ? +g[2] * 6 : 0);
@@ -54,7 +56,7 @@ function view(r) {
   const st = steps(r);
   update((p) => { if (!p.viewedRecipes.includes(r.id)) p.viewedRecipes.push(r.id); });
   const stage = openStage(r.polish_name, { wide: true, onClose: () => { running.forEach(clearInterval); running.clear(); opened = null; if (location.hash) history.replaceState(null, '', location.pathname + location.search); list(); } });
-  opened = stage;
+  opened = stage; stage.id = r.id;
   const flag = (field, on, off) => {
     const b = h('button', { class: 'btn ghost', type: 'button', onclick: () => { toggleIn(field, r.id); paint(); } });
     const paint = () => { const yes = progress()[field].includes(r.id); b.textContent = yes ? on : off; b.setAttribute('aria-pressed', String(yes)); b.classList.toggle('ghost', !yes); };
@@ -69,7 +71,7 @@ function view(r) {
   const words = quizzable(r.ingredients.filter((i) => !i.it.includes('(')));
   stage.body.append(
     h('div', { class: 'rv-top' }, h('img', { src: r.image, alt: r.polish_name }), h('div', {}, h('p', { class: 'rv-name', lang: 'it' }, r.italian_name), h('p', {}, soundBtn(r.italian_name), ' ', r.polish_name),
-      reg ? h('p', { class: 'lead' }, 'Region: ', h('a', { href: `recipes.html?region=${reg.id}` }, reg.pl)) : h('p', { class: 'lead' }, 'Danie znane w całych Włoszech.'),
+      reg ? h('p', { class: 'lead' }, 'Region: ', h('a', { href: `recipes.html?region=${reg.id}` }, reg.pl)) : h('p', { class: 'lead' }, r.id === 44 ? 'Danie kuchni włosko-amerykańskiej.' : 'Danie znane w całych Włoszech.'),
       h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => cook(r, st) }, 'Gotuj krok po kroku'), flag('favorites', 'W ulubionych', 'Dodaj do ulubionych'), flag('cooked', 'Ugotowane', 'Oznacz jako ugotowane')))),
     h('div', { class: 'rv-main' },
       h('section', {}, h('h2', {}, 'Składniki'), h('ul', { class: 'ingredients' }, r.ingredients.map((i) => h('li', {}, h('label', {}, h('input', { type: 'checkbox' }), h('span', {}, h('b', { lang: 'it' }, i.it), h('small', {}, i.pl))), soundBtn(i.it)))),
@@ -102,7 +104,11 @@ function cook(r, st) {
 }
 function route() {
   const id = +(location.hash.match(/^#r(\d+)$/)?.[1] || 0), r = recipes.find((x) => x.id === id);
-  if (r && !opened) view(r); else if (!r && opened) opened.close();
+  if (r && !opened) view(r); else if (!r && opened) {
+    // „Wstecz” w trybie gotowania zamyka tylko jego okno, a minutniki idą dalej
+    const open = $$('dialog[open]');
+    if (open.length > 1) { history.pushState(null, '', `#r${opened.id}`); open.at(-1).close(); } else opened.close();
+  }
 }
 getRecipes().then((data) => {
   recipes = data;

@@ -1,14 +1,16 @@
-import { $, h, getRecipes, fail, progress, update, stats, wordState, isDue, gradeWord, recordAnswer, vocabulary, quizzable, DECKS, sample, shuffle, speak, soundBtn, openStage, save, load, plural, ICON } from './core.js';
+import { $, h, keepFocus, getRecipes, fail, progress, update, stats, wordState, isDue, gradeWord, recordAnswer, vocabulary, quizzable, DECKS, sample, shuffle, speak, soundBtn, openStage, save, load, plural, ICON } from './core.js';
 import { LESSONS, PHRASES } from './data/learn.js';
 import { Q, runQuiz, endCard } from './quiz.js';
 
-let recipes;
+let recipes, deckPick = '', dirPick = 'it';
 const TABS = [['fiszki', 'Fiszki', cards], ['lekcje', 'Lekcje', lessons], ['zwroty', 'Zwroty', phrases], ['slownik', 'Słownik', dictionary]];
 function route() {
+  const refocus = keepFocus();
   const id = location.hash.slice(1), tab = TABS.find((t) => t[0] === id) || TABS[0];
   $('#tabs').replaceChildren(...TABS.map(([k, t]) => h('button', { type: 'button', role: 'tab', id: `tab-${k}`, 'aria-controls': 'panel', 'aria-selected': String(k === tab[0]), onclick: () => { location.hash = k; } }, t)));
   $('#panel').setAttribute('aria-labelledby', `tab-${tab[0]}`);
   $('#panel').replaceChildren(...[tab[2]()].flat());
+  refocus();
 }
 const words = () => vocabulary(recipes);
 
@@ -17,6 +19,8 @@ function cards() {
   const all = stats(), list = words(), due = list.filter((w) => isDue(w.it, all)), fresh = list.filter((w) => !wordState(w.it, all).box);
   const deck = h('select', { id: 'deck' }, h('option', { value: '' }, 'wszystkie tematy'), DECKS.map((d) => { const n = list.filter((w) => w.group === d).length; return n ? h('option', { value: d }, `${d} (${n})`) : null; }).filter(Boolean));
   const dir = h('select', { id: 'dir' }, h('option', { value: 'it' }, 'z włoskiego na polski'), h('option', { value: 'pl' }, 'z polskiego na włoski'));
+  deck.value = deckPick; if (deck.selectedIndex < 0) deck.value = ''; dir.value = dirPick;
+  deck.addEventListener('change', () => { deckPick = deck.value; }); dir.addEventListener('change', () => { dirPick = dir.value; });
   const from = (src) => src.filter((w) => !deck.value || w.group === deck.value);
   const go = (src, title, n = 15) => { const s = from(src); if (!s.length) { info.textContent = 'W tym temacie nie ma teraz takich słówek. Wybierz inny temat.'; return; } session(title, sample(s, n), dir.value); };
   const info = h('p', { class: 'quiet', role: 'status' });
@@ -25,7 +29,7 @@ function cards() {
     h('div', { class: 'row' }, h('button', { class: `btn${due.length ? '' : ' ghost'}`, type: 'button', disabled: !due.length, onclick: () => go(due, 'Powtórka', 30) }, due.length ? `Powtórz ${due.length} ${plural(due.length, 'słówko', 'słówka', 'słówek')}` : 'Nic do powtórki'),
       h('button', { class: `btn${due.length ? ' ghost' : ''}`, type: 'button', onclick: () => go(fresh, 'Nowe słówka', 10) }, 'Naucz się 10 nowych'),
       h('button', { class: 'btn ghost', type: 'button', onclick: () => go(list, 'Fiszki') }, 'Losowe 15'),
-      h('button', { class: 'btn ghost', type: 'button', onclick: () => { const src = quizzable(from(list)); if (src.length < 2) { info.textContent = 'Za mało słówek na test. Wybierz inny temat.'; return; } const stage = openStage('Pisanie z pamięci', { onClose: route }); const start = () => runQuiz(stage, { questions: sample(src, 8).map((w) => Q.type(w)), again: start }); start(); } }, 'Pisz z pamięci')), info];
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => { const src = quizzable(from(list)); if (src.length < 2) { info.textContent = 'Za mało słówek na test. Wybierz inny temat.'; return; } const stage = openStage('Pisanie z pamięci', { onClose: route }); const start = () => runQuiz(stage, { questions: sample(src, 8).map((w) => Q.type(w, list)), again: start }); start(); } }, 'Pisz z pamięci')), info];
 }
 function session(title, list, dir) {
   const stage = openStage(title, { onClose: () => { document.removeEventListener('keydown', key); route(); } });
@@ -82,4 +86,4 @@ function dictionary() {
   q.addEventListener('input', draw); deck.addEventListener('input', draw); draw();
   return [h('div', { class: 'filters' }, h('label', { class: 'grow' }, h('span', {}, 'Szukaj'), q), h('label', { class: 'grow' }, h('span', {}, 'Temat'), deck)), count, h('div', { class: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Po włosku'), h('th', {}, 'Po polsku'), h('th', {}, 'Ile umiesz'))), body))];
 }
-getRecipes().then((r) => { recipes = r; route(); addEventListener('hashchange', route); }).catch((e) => fail($('#panel'), e));
+getRecipes().then((r) => { recipes = r; route(); addEventListener('hashchange', () => { const id = location.hash.slice(1); if (!id || TABS.some((t) => t[0] === id)) route(); }); }).catch((e) => fail($('#panel'), e));

@@ -8,7 +8,7 @@ export const VERBS = {
   versa: 'wlej', servi: 'podawaj', copri: 'przykryj', sciogli: 'rozpuść', sbatti: 'ubij, roztrzep', monta: 'ubij na pianę',
   impasta: 'zagnieć', stendi: 'rozwałkuj', friggi: 'smaż w tłuszczu', sfuma: 'podlej winem', manteca: 'wymieszaj na kremowo',
   cospargi: 'posyp', condisci: 'dopraw, polej', lascia: 'zostaw', prepara: 'przygotuj', pulisci: 'oczyść', togli: 'zdejmij, wyjmij',
-  elimina: 'usuń', forma: 'uformuj', arrotola: 'zwiń', riempi: 'napełnij', farcisci: 'nadziej', spolvera: 'oprósz',
+  elimina: 'usuń', forma: 'uformuj (jako rzeczownik: kształt)', arrotola: 'zwiń', riempi: 'napełnij', farcisci: 'nadziej', spolvera: 'oprósz',
   completa: 'wykończ', disponi: 'ułóż', dividi: 'podziel', tosta: 'podpraż, opiecz', infarina: 'obtocz w mące',
   ammolla: 'namocz', lavora: 'wyrabiaj', incorpora: 'wmieszaj', frulla: 'zmiksuj', spennella: 'posmaruj pędzelkiem',
   decora: 'udekoruj', asciuga: 'osusz', sforma: 'wyjmij z formy', alterna: 'układaj na przemian', regola: 'dopraw (do smaku)',
@@ -138,6 +138,7 @@ export const PHRASES = [
     ['Posso assaggiare?', 'Czy mogę spróbować?'], ['Basta così, grazie.', 'To wszystko, dziękuję.'], ['Ha un sacchetto?', 'Czy ma pan/pani torebkę?']] },
   { group: 'Alergie i dieta', items: [
     ['Sono allergico alle noci.', 'Mam alergię na orzechy włoskie. (mówi mężczyzna)'], ['Sono allergica alle noci.', 'Mam alergię na orzechy włoskie. (mówi kobieta)'],
+    ['Sono allergico alla frutta a guscio.', 'Mam alergię na orzechy wszystkich rodzajów. (mówi mężczyzna)'], ['Sono allergica alla frutta a guscio.', 'Mam alergię na orzechy wszystkich rodzajów. (mówi kobieta)'],
     ['Sono celiaco.', 'Mam celiakię. (mówi mężczyzna; kobieta: celiaca)'], ['C’è del latte in questo piatto?', 'Czy w tym daniu jest mleko?'], ['Avete piatti vegetariani?', 'Czy macie dania wegetariańskie?'], ['Non mangio carne.', 'Nie jem mięsa.']] },
   { group: 'Wspólne gotowanie', items: [
     ['Hai fame?', 'Jesteś głodny? Jesteś głodna?'], ['Mi passi il sale?', 'Podasz mi sól?'], ['Butta la pasta!', 'Wrzucaj makaron!'], ['Assaggia il sugo.', 'Spróbuj sosu.'],
@@ -192,7 +193,7 @@ export const SCENES = [
     ['Al banco o al tavolo?', 'Przy barze czy przy stoliku?', [['Al banco, grazie.', 'Przy barze, dziękuję.'], ['Al tavolo, grazie.', 'Przy stoliku, dziękuję.'], ['Al forno, grazie.', 'Z pieca, dziękuję.']]],
     ['Qualcosa da mangiare?', 'Coś do jedzenia?', [['Sì, un cornetto alla crema.', 'Tak, rogalik z kremem.'], ['Sì, un panino al prosciutto.', 'Tak, kanapkę z szynką.'], ['Sì, un bicchiere d’acqua.', 'Tak, szklankę wody.']]],
     ['Ecco a Lei. Sono tre euro e venti.', 'Proszę bardzo. To będzie trzy euro dwadzieścia.', [['Ecco, tenga il resto.', 'Proszę, reszty nie trzeba.'], ['No, sono le tre e venti.', 'Nie, jest trzecia dwadzieścia.'], ['Sono in vacanza.', 'Jestem na wakacjach.']]]] },
-  { title: 'Alergia na orzechy', goal: 'Masz alergię na orzechy. Zapytaj o składniki i wybierz bezpieczny deser.', turns: [
+  { title: 'Alergia na orzechy', goal: 'Masz alergię na orzechy włoskie. Zapytaj o składniki i wybierz bezpieczny deser.', turns: [
     ['Ha qualche allergia?', 'Czy ma pan/pani jakieś alergie?', [['Sì, alle noci.', 'Tak, na orzechy włoskie.'], ['Sì, alle nove.', 'Tak, o dziewiątej.'], ['No, nessuna.', 'Nie, żadnych.']]],
     ['Come dolce abbiamo la torta di noci e la panna cotta.', 'Na deser mamy ciasto orzechowe i panna cottę.', [['C’è frutta secca nella panna cotta?', 'Czy w panna cotcie są orzechy i bakalie?'], ['Prendo la torta di noci.', 'Wezmę ciasto orzechowe.'], ['Non ho prenotato.', 'Nie mam rezerwacji.']]],
     ['No, solo panna, zucchero e vaniglia.', 'Nie, tylko śmietanka, cukier i wanilia.', [['Perfetto, prendo quella.', 'Świetnie, wezmę ją.'], ['Allora prendo la torta.', 'To wezmę ciasto.'], ['Mi dispiace, è chiuso.', 'Przykro mi, zamknięte.']]]] },
@@ -230,7 +231,7 @@ export const GROUPS = {
   'Warzywa, owoce i zioła': 'pomodori pomodoro aglio cipolla carota carote sedano prezzemolo melanzane basilico limone zucchine rosmarino spinaci salvia piselli patate carciofi menta origano rucola melone finocchietto|finocchietto selvatico|cavolo nero|cime di rapa|funghi|funghi porcini|olive|olive nere|capperi|fagioli|fagioli borlotti|fagioli cannellini|amarene',
   'Mięso i ryby': 'guanciale salsiccia pancetta pollo prosciutto maiale sarde acciughe vongole arselle calamari tonno crostacei pesce baccalà polpo gamberi pesciolini|carne macinata|ragù di carne|ragù di cinghiale|frutti di mare|prosciutto crudo|prosciutto cotto|scaloppine di vitello|stinco di vitello|costoletta di vitello|bistecca di manzo|arrosto di vitello|pesce misto|fettine di vitello|carne di manzo cruda|nero di seppia',
   'Nabiał i jajka': 'uova parmigiano burro panna mozzarella pecorino ricotta latte formaggio mascarpone gorgonzola fontina albumi|pecorino romano|ricotta salata|provolone del Monaco|burro chiarificato|mozzarella di bufala|tuorli d\'uovo',
-  'Makaron, ryż i pieczywo': 'spaghetti fettuccine tagliatelle bucatini penne rigatoni maccheroni trofie ditalini tortellini ravioli cannelloni orecchiette pappardelle linguine fregola agnolotti cavatelli riso pasta pane farina lievito impasto semolino pangrattato|riso arborio|sfoglia di pasta|gnocchi di patate|pane raffermo|pane rustico|farina di ceci',
+  'Makaron, ryż i pieczywo': 'spaghetti fettuccine tagliatelle bucatini penne rigatoni maccheroni trofie ditalini tortellini ravioli cannelloni orecchiette pappardelle linguine fregola agnolotti cavatelli riso pasta pane farina lievito impasto semolino pangrattato|riso arborio|sfoglia di pasta|gnocchi di patate|pane raffermo|pane rustico|farina di ceci|maccheroni alla chitarra',
   'Przyprawy, sosy i buliony': 'peperoncino pepe zafferano sale aceto brodo besciamella cannella strutto maionese acqua gremolata|pepe nero|olio d\'oliva|noce moscata|passata di pomodoro|salsa di pomodoro|sugo di pomodoro|brodo di carne|brodo di pollo|sale grosso|olio per friggere|vino rosso|vino bianco',
   'Słodkości i kawa': 'zucchero uvetta pinoli savoiardi caffè cacao marsala gelatina vaniglia canditi cioccolato marzapane mandorle miele zuccherini|frutta candita|pan di Spagna|pasta choux|crema pasticcera|zucchero a velo|amarene sciroppate|pasta sfoglia|pasta frolla|pasta lievitata|sciroppo al rum|estratto di mandorla|glassa di zucchero|vino Marsala|salsa di frutti di bosco|palline di pasta fritta',
 };

@@ -31,9 +31,9 @@ function draw(recipes) {
   ].filter(Boolean));
   const file = h('input', { type: 'file', accept: 'application/json', onchange: async () => {
     try {
-      const d = JSON.parse(await file.files[0].text()); if (d?.app !== 'bella-cucina' || typeof d.data !== 'object') throw 0;
+      const d = JSON.parse(await file.files[0].text()); if (d?.app !== 'bella-cucina' || !d.data || typeof d.data !== 'object') throw 0;
       if (!confirm('Wczytany plik zastąpi obecne postępy. Kontynuować?')) return;
-      for (const k of KEYS) if (typeof d.data[k] === 'string') localStorage.setItem(k, d.data[k]);
+      for (const k of KEYS) { if (typeof d.data[k] === 'string') localStorage.setItem(k, d.data[k]); else if (k !== 'bellaDarkMode') localStorage.removeItem(k); }
       location.reload();
     } catch { toast('To nie jest plik z postępami Bella Cucina'); }
   } });

@@ -147,7 +147,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "pecorino romano",
@@ -263,7 +263,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "ricotta salata",
@@ -522,6 +522,14 @@
       {
         "it": "parmigiano",
         "pl": "parmezan"
+      },
+      {
+        "it": "cipolla",
+        "pl": "cebula"
+      },
+      {
+        "it": "vino bianco",
+        "pl": "białe wino"
       }
     ],
     "image": "images/recipes/pasta_alla_boscaiola.jpg",
@@ -547,7 +555,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "pancetta",
@@ -769,7 +777,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "vino rosso",
@@ -875,7 +883,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "prezzemolo",
@@ -905,7 +913,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "cipolla",
@@ -943,7 +951,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "uova",
@@ -977,7 +985,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "pecorino",
@@ -1007,7 +1015,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "aglio",
@@ -1100,8 +1108,8 @@
     "category": "pasta",
     "ingredients": [
       {
-        "it": "maccheroni",
-        "pl": "makaron (rurki)"
+        "it": "maccheroni alla chitarra",
+        "pl": "makaron alla chitarra (długi, o kwadratowym przekroju)"
       },
       {
         "it": "sugo di pomodoro",
@@ -1135,7 +1143,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "ricotta salata",
@@ -1224,7 +1232,7 @@
   {
     "id": 38,
     "italian_name": "Risotto al nero di seppia",
-    "polish_name": "Risotto z atramentem kałamarnicy",
+    "polish_name": "Risotto z atramentem mątwy",
     "category": "risotto",
     "ingredients": [
       {
@@ -1233,7 +1241,7 @@
       },
       {
         "it": "nero di seppia",
-        "pl": "atrament z kałamarnicy"
+        "pl": "atrament z mątwy"
       },
       {
         "it": "calamari",
@@ -1279,7 +1287,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "vino bianco",
@@ -1385,7 +1393,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "pasta",
@@ -1439,7 +1447,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       }
     ],
     "image": "images/recipes/ribollita.jpg",
@@ -1491,7 +1499,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "sedano",
@@ -1579,7 +1587,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "gremolata",
@@ -1601,7 +1609,7 @@
       },
       {
         "it": "prosciutto crudo",
-        "pl": "szynka parmeńska"
+        "pl": "szynka dojrzewająca (np. parmeńska)"
       },
       {
         "it": "salvia",
@@ -1635,7 +1643,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "vino rosso",
@@ -1710,7 +1718,7 @@
   {
     "id": 51,
     "italian_name": "Cotoletta alla Milanese",
-    "polish_name": "Cotelette (kotlet mediolański)",
+    "polish_name": "Kotlet mediolański",
     "category": "mięso",
     "ingredients": [
       {
@@ -1821,7 +1829,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       }
     ],
     "image": "images/recipes/involtini_di_melanzane.jpg",
@@ -1966,7 +1974,7 @@
   {
     "id": 59,
     "italian_name": "Carciofi alla Romana",
-    "polish_name": "Karczofy po rzymsku",
+    "polish_name": "Karczochy po rzymsku",
     "category": "warzywa",
     "ingredients": [
       {
@@ -2154,7 +2162,7 @@
   {
     "id": 65,
     "italian_name": "Piadina Romagnola",
-    "polish_name": "Piadina romagniola",
+    "polish_name": "Piadina romagnola",
     "category": "pieczywo",
     "ingredients": [
       {
@@ -2219,7 +2227,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "mozzarella",
@@ -2249,7 +2257,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "aglio",
@@ -2283,7 +2291,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "prosciutto cotto",
@@ -2347,7 +2355,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "mozzarella",
@@ -2355,7 +2363,7 @@
       },
       {
         "it": "prosciutto",
-        "pl": "szynka parmeńska"
+        "pl": "szynka"
       },
       {
         "it": "ricotta",
@@ -2377,7 +2385,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "mozzarella",
@@ -2385,7 +2393,7 @@
       },
       {
         "it": "prosciutto",
-        "pl": "szynka parmeńska"
+        "pl": "szynka"
       }
     ],
     "image": "images/recipes/panzerotti.jpg",
@@ -2428,7 +2436,7 @@
   {
     "id": 74,
     "italian_name": "Cacciucco",
-    "polish_name": "Cacciucco (tuszkański gulasz rybny)",
+    "polish_name": "Cacciucco (toskański gulasz rybny)",
     "category": "ryby",
     "ingredients": [
       {
@@ -2441,7 +2449,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "aglio",
@@ -2471,7 +2479,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "aglio",
@@ -2535,7 +2543,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "olive",
@@ -2569,7 +2577,7 @@
       },
       {
         "it": "prosciutto",
-        "pl": "szynka parmeńska"
+        "pl": "szynka"
       },
       {
         "it": "formaggio",
@@ -2599,7 +2607,7 @@
     "ingredients": [
       {
         "it": "prosciutto crudo",
-        "pl": "szynka parmeńska"
+        "pl": "szynka dojrzewająca (np. parmeńska)"
       },
       {
         "it": "melone",
@@ -2727,7 +2735,7 @@
       },
       {
         "it": "canditi",
-        "pl": "kandyzowane owoce"
+        "pl": "owoce kandyzowane"
       },
       {
         "it": "cioccolato",
@@ -2805,10 +2813,6 @@
       },
       {
         "it": "canditi",
-        "pl": "kandyzowane owoce"
-      },
-      {
-        "it": "frutta candita",
         "pl": "owoce kandyzowane"
       },
       {
@@ -2835,7 +2839,7 @@
       },
       {
         "it": "canditi",
-        "pl": "kandyzowane owoce"
+        "pl": "owoce kandyzowane"
       },
       {
         "it": "burro",
@@ -2925,7 +2929,7 @@
       },
       {
         "it": "canditi",
-        "pl": "kandyzowane owoce"
+        "pl": "owoce kandyzowane"
       },
       {
         "it": "cannella",
@@ -3091,7 +3095,7 @@
       },
       {
         "it": "canditi",
-        "pl": "kandyzowane owoce"
+        "pl": "owoce kandyzowane"
       },
       {
         "it": "mandorle",
@@ -3181,7 +3185,7 @@
       },
       {
         "it": "pomodoro",
-        "pl": "pomidory"
+        "pl": "pomidor"
       },
       {
         "it": "aglio",

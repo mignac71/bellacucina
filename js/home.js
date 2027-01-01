@@ -14,11 +14,12 @@ function refresh() {
 function daily() {
   const stage = openStage('Danie dnia', { onClose: refresh });
   const start = () => {
-    const qs = withSeed(dayKey(), () => {
+    const day = dayKey();
+    const qs = withSeed(day, () => {
       const pool = quizzable(vocabulary(recipes)), w = sample(pool, 3), d = sample(recipes, 2), withRegion = sample(recipes.filter((r) => r.region), 1)[0];
       return [Q.toPl(w[0], pool), Q.dish(d[0], recipes), Q.gap(sample(GAPS, 1)[0]), Q.toIt(w[1], pool), Q.region(withRegion, recipes), Q.tiles(w[2])];
     });
-    runQuiz(stage, { questions: qs, again: start, onDone: ({ good }) => update((p) => { p.daily[dayKey()] = Math.max(good, p.daily[dayKey()] || 0); }) });
+    runQuiz(stage, { questions: qs, again: start, onDone: ({ good }) => update((p) => { p.daily[day] = Math.max(good, p.daily[day] || 0); }) });
   };
   start();
 }

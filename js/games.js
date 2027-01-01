@@ -1,6 +1,6 @@
 import { $, h, getRecipes, fail, progress, scores, currentPlayer, setPlayer, addPoints, recordGame, recordAnswer, vocabulary, quizzable, sample, shuffle, rnd, speak, canSpeak, soundBtn, openStage, sentences, plural } from './core.js';
 import { GAPS, SCENES, TOPPINGS, PIZZAS } from './data/learn.js';
-import { Q, runQuiz, endCard } from './quiz.js';
+import { Q, runQuiz, endCard, decoys } from './quiz.js';
 
 let recipes, pool;
 const pts = (n) => `${n} ${plural(n, 'punkt', 'punkty', 'punktów')}`;
@@ -47,18 +47,20 @@ function pizzaiolo() {
   };
   const play = () => {
     if (round === ROUNDS) { finish(stage, 'pizza', score, ROUNDS * 2, intro); return; }
-    const o = newOrder(round), on = new Set(); let tries = 0, hidden = byEar, done = false;
+    const o = newOrder(round), on = new Set(); let tries = 0, hidden = byEar, done = false, stale = false;
     const art = h('div'), fb = h('div', { class: 'feedback', 'aria-live': 'polite' }), paint = () => { art.innerHTML = pizzaSvg(on); };
+    const card = h('p', { class: 'quiet', style: 'margin-bottom:1rem' }, !o.base ? '' : hidden ? `Karta: ${Object.entries(PIZZAS).map(([n, t]) => `${n.replace(/^una /, '')} (${t.map((x) => TOPPINGS[x][1]).join(', ')})`).join('; ')}` : `Karta: ${o.base}`);
     const text = h('span', { lang: 'it' }, hidden ? 'Posłuchaj zamówienia' : o.text);
-    const tops = h('div', { class: 'tops' }, Object.entries(TOPPINGS).map(([k, [, pl]]) => h('button', { class: 'option pick', type: 'button', 'aria-pressed': 'false', onclick: (e) => { if (done) return; on.has(k) ? on.delete(k) : on.add(k); e.currentTarget.setAttribute('aria-pressed', String(on.has(k))); paint(); } }, pl)));
+    const tops = h('div', { class: 'tops' }, Object.entries(TOPPINGS).map(([k, [, pl]]) => h('button', { class: 'option pick', type: 'button', 'aria-pressed': 'false', onclick: (e) => { if (done) return; stale = false; on.has(k) ? on.delete(k) : on.add(k); e.currentTarget.setAttribute('aria-pressed', String(on.has(k))); paint(); } }, pl)));
     const serve = h('button', { class: 'btn', type: 'button', onclick: () => {
+      if (stale) return; // ta sama pizza drugi raz nie zabiera próby
       tries++; const miss = [...o.want].filter((t) => !on.has(t)), extra = [...on].filter((t) => !o.want.has(t)), ok = !miss.length && !extra.length;
       const why = [miss.length ? `Brakuje: ${miss.map((t) => `${TOPPINGS[t][1]} (${TOPPINGS[t][0]})`).join(', ')}.` : '', extra.length ? `Niepotrzebne: ${extra.map((t) => `${TOPPINGS[t][1]} (${TOPPINGS[t][0]})`).join(', ')}.` : ''].join(' ');
       if (ok || tries === 2) { done = true; serve.disabled = true; recordAnswer(ok); if (ok) score += tries === 1 ? 2 : 1; text.textContent = o.text; say(fb, ok, ok ? 'Gość zachwycony: „Che buona!”' : why, () => { round++; play(); }, round + 1 < ROUNDS ? 'Następny gość' : 'Zamykam pizzerię'); }
-      else { fb.className = 'feedback no'; fb.textContent = `Coś się nie zgadza: ${miss.length ? `brakuje ${miss.length}` : ''}${miss.length && extra.length ? ', ' : ''}${extra.length ? `za dużo o ${extra.length}` : ''}. Spróbuj jeszcze raz.`; }
+      else { stale = true; if (o.base) card.textContent = `Karta: ${o.base}`; fb.className = 'feedback no'; fb.textContent = `Coś się nie zgadza: ${miss.length ? `brakuje ${miss.length}` : ''}${miss.length && extra.length ? ', ' : ''}${extra.length ? `za dużo o ${extra.length}` : ''}. Spróbuj jeszcze raz.`; }
     } }, 'Podaj pizzę');
     paint();
-    stage.body.replaceChildren(h('p', { class: 'quiz-meta' }, `Gość ${round + 1} z ${ROUNDS}, ${pts(score)}`), h('div', { class: 'order' }, text, soundBtn(o.text)), h('p', { class: 'quiet', style: 'margin-bottom:1rem' }, o.base && !hidden ? `Karta: ${o.base}` : ''), h('div', { class: 'pizza-row' }, art, tops), h('div', { class: 'row', style: 'margin-top:1.25rem' }, serve), fb);
+    stage.body.replaceChildren(h('p', { class: 'quiz-meta' }, `Gość ${round + 1} z ${ROUNDS}, ${pts(score)}`), h('div', { class: 'order' }, text, soundBtn(o.text)), card, h('div', { class: 'pizza-row' }, art, tops), h('div', { class: 'row', style: 'margin-top:1.25rem' }, serve), fb);
     speak(o.text);
   };
   intro();
@@ -98,7 +100,8 @@ function market() {
 
 /* ---------- restauracja ---------- */
 function restaurant() {
-  const stage = openStage('W restauracji', { onClose: menu });
+  const stage = openStage('W restauracji', { onClose: menu }); let wait, pending = null;
+  stage.body.addEventListener('stage-close', () => { clearTimeout(wait); pending?.(); }, { once: true });
   const pickScene = () => stage.body.replaceChildren(h('div', { class: 'intro' }, h('p', { class: 'lead' }, 'Wybierz scenkę. Dostaniesz cel, a rozmowę poprowadzisz po włosku.'), h('div', {}, SCENES.map((s) => h('button', { class: 'lesson', type: 'button', onclick: () => play(s) }, h('div', {}, h('h3', {}, s.title), h('p', {}, s.goal)))))));
   const play = (s) => {
     let i = 0, score = 0; const chat = h('div', { class: 'chat' }), dock = h('div');
@@ -111,7 +114,7 @@ function restaurant() {
       const fb = h('div', { class: 'feedback', 'aria-live': 'polite' });
       dock.replaceChildren(h('div', { class: 'options', style: 'grid-template-columns:1fr' }, shuffle(answers).map((a) => h('button', { class: 'option', type: 'button', lang: 'it', onclick: (e) => {
         const ok = a === answers[0];
-        if (ok) { if (first) score += 2; else score += 1; recordAnswer(first); chat.append(h('div', { class: 'bubble me' }, h('span', { lang: 'it' }, a[0]), h('small', {}, a[1]))); speak(a[0]); i++; dock.replaceChildren(); setTimeout(turn, 1400); }
+        if (ok) { if (first) score += 2; else score += 1; recordAnswer(first); chat.append(h('div', { class: 'bubble me' }, h('span', { lang: 'it' }, a[0]), h('small', {}, a[1]))); speak(a[0]); i++; dock.replaceChildren(); pending = i === s.turns.length ? turn : null; wait = setTimeout(() => { pending = null; turn(); }, 1400); }
         else { first = false; e.currentTarget.disabled = true; e.currentTarget.classList.add('wrong'); fb.className = 'feedback no'; fb.textContent = `To znaczy „${a[1]}” Nie pasuje do pytania albo do twojego celu.`; }
       } }, a[0]))), fb);
       dock.scrollIntoView({ block: 'nearest' });
@@ -127,10 +130,10 @@ function memory() {
   const intro = () => stage.body.replaceChildren(h('div', { class: 'intro' }, h('p', { class: 'lead' }, 'Odkrywaj po dwie karty i szukaj par. Im mniej ruchów, tym więcej punktów.'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => play(false) }, 'Słowa włoskie i polskie'), h('button', { class: 'btn', type: 'button', onclick: () => play(true) }, 'Zdjęcia i nazwy dań'))));
   const play = (photos) => {
     const taken = new Set(), ws = shuffle(pool).filter((w) => w.it.length < 15 && w.pl.length < 18 && !taken.has(w.pl) && taken.add(w.pl)).slice(0, 8);
-    const pairs = photos ? sample(recipes, 8).map((r) => [{ img: r.image, alt: 'Zdjęcie dania' }, { it: r.italian_name }]) : ws.map((w) => [{ it: w.it }, { pl: w.pl }]);
+    const pairs = photos ? sample(recipes, 8).map((r) => [{ img: r.image, fallback: r.polish_name }, { it: r.italian_name }]) : ws.map((w) => [{ it: w.it }, { pl: w.pl }]);
     let open = [], moves = 0, left = 8, busy = false; const meta = h('p', { class: 'quiz-meta' }, 'Ruchy: 0');
     const cardsList = shuffle(pairs.flatMap((p, k) => p.map((c) => ({ ...c, k }))));
-    const board = h('div', { class: 'board' }, cardsList.map((c, n) => { const b = h('button', { class: 'mem', type: 'button', 'aria-label': `Karta ${n + 1}, zakryta`, lang: c.it ? 'it' : null, onclick: () => flip(c, b, n) }, c.img ? h('img', { src: c.img, alt: '' }) : c.it || c.pl); return b; }));
+    const board = h('div', { class: 'board' }, cardsList.map((c, n) => { const b = h('button', { class: 'mem', type: 'button', 'aria-label': `Karta ${n + 1}, zakryta`, lang: c.it ? 'it' : null, onclick: () => flip(c, b, n) }, c.img ? h('img', { src: c.img, alt: '', onerror: (e) => e.target.replaceWith(c.fallback) }) : c.it || c.pl); return b; }));
     function flip(c, b, n) {
       if (busy || b.matches('.up,.done')) return;
       b.classList.add('up'); b.setAttribute('aria-label', c.it || c.pl || `Zdjęcie ${c.k + 1}`); if (c.it) speak(c.it); open.push([c, b, n]);
@@ -150,8 +153,8 @@ function basket() {
   const start = () => { n = score = max = 0; dishes = sample(recipes.filter((r) => r.ingredients.length >= 4 && r.ingredients.length <= 7 && !r.ingredients.some((i) => i.it.includes('('))), 4); play(); };
   const play = () => {
     if (n === 4) { finish(stage, 'ingredients', score, max, start); return; }
-    const r = dishes[n], own = r.ingredients, names = new Set(own.flatMap((i) => [i.it, i.pl])); max += own.length;
-    const extra = sample(pool.filter((w) => !names.has(w.it) && !names.has(w.pl) && !['Czynności w kuchni', 'Naczynia i miary', 'Moje słówka'].includes(w.group) && !own.some((o) => o.it.includes(w.it) || w.it.includes(o.it))), 10 - own.length);
+    const r = dishes[n], own = r.ingredients; max += own.length;
+    const extra = sample(decoys(r, pool), 10 - own.length);
     const on = new Set(), fb = h('div', { class: 'feedback', 'aria-live': 'polite' });
     const opts = h('div', { class: 'options' }, shuffle([...own, ...extra]).map((w) => h('button', { class: 'option pick', type: 'button', lang: 'it', 'aria-pressed': 'false', 'data-it': w.it, onclick: (e) => { on.has(w.it) ? on.delete(w.it) : on.add(w.it); e.currentTarget.setAttribute('aria-pressed', String(on.has(w.it))); } }, w.it)));
     const go = h('button', { class: 'btn', type: 'button', onclick: () => {
@@ -188,8 +191,8 @@ function guess() {
   const start = () => { n = score = 0; dishes = sample(recipes.filter((r) => r.ingredients.length >= 4), 5); play(); };
   const play = () => {
     if (n === 5) { finish(stage, 'guessrecipe', score, 20, start); return; }
-    const r = dishes[n], sig = (x) => x.ingredients.map((i) => i.pl).sort().join();
-    const opts = shuffle([r, ...sample(recipes.filter((x) => x.id !== r.id && x.category === r.category && sig(x) !== sig(r)), 3)]), clues = shuffle(r.ingredients); let shown = 1, done = false;
+    const r = dishes[n], clues = shuffle(r.ingredients), fits = (x) => clues.slice(0, 4).every((c) => x.ingredients.some((i) => i.pl === c.pl));
+    const opts = shuffle([r, ...sample(recipes.filter((x) => x.id !== r.id && x.category === r.category && !fits(x)), 3)]); let shown = 1, done = false;
     const hints = h('div', { class: 'hints' }), fb = h('div', { class: 'feedback', 'aria-live': 'polite' }), worth = h('p', { class: 'quiet' });
     const draw = () => { hints.replaceChildren(...clues.slice(0, shown).map((c) => h('span', { lang: 'it', title: c.pl }, c.it))); worth.textContent = `Teraz za ${pts(Math.max(1, 5 - shown))}`; more.disabled = shown >= Math.min(4, clues.length); };
     const more = h('button', { class: 'btn ghost small', type: 'button', onclick: () => { shown++; speak(clues[shown - 1].it); draw(); } }, 'Kolejny składnik'); draw();
@@ -208,7 +211,7 @@ function wordsearch() {
   const start = () => {
     const plSeen = new Set(), ws = shuffle(pool).filter((w) => /^[a-zàèéìòù]{4,9}$/i.test(w.it) && !plSeen.has(w.pl) && plSeen.add(w.pl)).slice(0, 14);
     const cells = Array(N * N).fill(''), placed = [];
-    for (const w of ws) { if (placed.length === 7) break; for (let t = 0; t < 120; t++) { const [dx, dy] = [[1, 0], [0, 1], [1, 1]][rnd(3)], L = w.it.length, x = rnd(N - dx * (L - 1)), y = rnd(N - dy * (L - 1)); const idx = [...w.it.toLowerCase()].map((_, i) => (y + dy * i) * N + x + dx * i); if (idx.every((c, i) => !cells[c] || cells[c] === w.it[i].toLowerCase())) { idx.forEach((c, i) => { cells[c] = w.it[i].toLowerCase(); }); placed.push({ ...w, idx }); break; } } }
+    for (const w of ws) { if (placed.length === 7) break; const word = w.it.toLowerCase(); if (placed.some((p) => p.it.toLowerCase().includes(word) || word.includes(p.it.toLowerCase()))) continue; for (let t = 0; t < 120; t++) { const [dx, dy] = [[1, 0], [0, 1], [1, 1]][rnd(3)], L = w.it.length, x = rnd(N - dx * (L - 1)), y = rnd(N - dy * (L - 1)); const idx = [...w.it.toLowerCase()].map((_, i) => (y + dy * i) * N + x + dx * i); if (idx.every((c, i) => !cells[c] || cells[c] === w.it[i].toLowerCase())) { idx.forEach((c, i) => { cells[c] = w.it[i].toLowerCase(); }); placed.push({ ...w, idx }); break; } } }
     const abc = 'aaeeiioolnrstcpdmgbfuvz'; cells.forEach((c, i) => { if (!c) cells[i] = abc[rnd(abc.length)]; });
     let from = null, left = placed.length, misses = 0;
     const li = placed.map((w) => h('li', {}, w.pl)), status = h('p', { class: 'quiet', 'aria-live': 'polite' }, 'Dotknij pierwszej, a potem ostatniej litery słowa.');

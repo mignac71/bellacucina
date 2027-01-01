@@ -366,7 +366,7 @@ export const REGIONS = [
   "pl": "Molise",
   "it": "Molise",
   "capital": "Campobasso",
-  "text": "Mały i spokojny: Włosi żartują, że Molise nie istnieje. A jednak istnieją stąd cavatelli i ciągnący się ser caciocavallo.",
+  "text": "Mały i spokojny: Włosi żartują, że Molise nie istnieje. A jednak to stąd pochodzą cavatelli i ciągnący się ser caciocavallo.",
   "words": [
    {
     "it": "i cavatelli",
