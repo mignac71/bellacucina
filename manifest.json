@@ -1,12 +1,12 @@
 {
-  "name": "Bella Cucina - Nauka gotowania i włoskiego",
+  "name": "Bella Cucina: włoski od kuchni",
   "short_name": "Bella Cucina",
-  "description": "Ucz się włoskiego przez gotowanie! Przepisy, gry i fiszki.",
-  "start_url": "/index.html",
+  "description": "Ucz się włoskiego przez gotowanie: mapa regionów, przepisy, lekcje i gry.",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f7f0d0",
-  "theme_color": "#009246",
-  "orientation": "portrait-primary",
+  "background_color": "#1b3f8b",
+  "theme_color": "#1b3f8b",
+  "orientation": "any",
   "icons": [
     {
       "src": "images/icon-192.png",
@@ -21,6 +21,10 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["education", "food"],
-  "lang": "pl"
+  "categories": [
+    "education",
+    "food"
+  ],
+  "lang": "pl",
+  "scope": "./"
 }
